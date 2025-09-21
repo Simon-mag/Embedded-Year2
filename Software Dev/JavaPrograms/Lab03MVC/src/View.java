@@ -7,9 +7,9 @@ public class View extends JFrame {
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-	
-	private Controller controller;
-	
+
+    private Controller controller;
+
     private JPanel mainPanel;
     private JPanel textPanel;
     private JPanel buttonPanel;
@@ -21,8 +21,8 @@ public class View extends JFrame {
     private JTextField encryptionKeyTextField;
     private JTextField inputTextTextField;
     private JTextField outputTextTextField;
-	private JButton encryptButton;
-	private JButton decryptButton;
+    private JButton encryptButton;
+    private JButton decryptButton;
     
 
     public void setOutputText(String outputText) {
@@ -35,6 +35,14 @@ public class View extends JFrame {
     
     public String getEncryptionKey() {
         return (encryptionKeyTextField.getText());
+    }
+
+    public void errorMessage(String message){
+        JOptionPane.showMessageDialog(
+                null,
+                message,
+                "Invalid input",
+                JOptionPane.ERROR_MESSAGE);
     }
 
     
@@ -78,14 +86,14 @@ public class View extends JFrame {
 		encryptButton.addActionListener(new ActionListener() {
 			@Override
         	public void actionPerformed(ActionEvent e) {
-				controller.encryptButtonClicked();
+                controller.buttonClicked(encryptButton.getText());
 			}
 		});
         decryptButton = new JButton("decrypt");
 		decryptButton.addActionListener(new ActionListener() {
 			@Override
         	public void actionPerformed(ActionEvent e) {
-				controller.decryptButtonClicked();
+                controller.buttonClicked(decryptButton.getText());
 			}
 		});
         
@@ -96,7 +104,7 @@ public class View extends JFrame {
     	
     	pack();
         setVisible(true);
-        setTitle("I am GUI");
+        setTitle("Secret coder");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
     

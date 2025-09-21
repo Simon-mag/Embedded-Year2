@@ -1,3 +1,5 @@
+
+
 public class EncryptionEngine {
 
     private Controller controller;
@@ -8,20 +10,25 @@ public class EncryptionEngine {
         this.controller = controller;
     }
 
-    public String encrypt(String inputText){
+    public String encrypt(String inputText) {
 
-        return "returned encrypt: " + inputText;
+        char[] inputArr = inputText.toCharArray();
+        for (int  i = 0; i < inputArr.length; i++) {
+            if(inputArr[i] == ' '){continue;}
+            inputArr[i] = (char) ((inputArr[i] - 'A' + encryptionKey) % 26 + 'A');
+        }
+        return new String(inputArr);
     }
 
-    public String decrypt(String inputText){
-        return "returned decrypt: " + inputText;
+    public String decrypt(String inputText) {
+        char[] inputArr = inputText.toCharArray();
+        for (int  i = 0; i < inputArr.length; i++) {
+            if(inputArr[i] == ' '){continue;}
+            inputArr[i] = (char) (((inputArr[i] - 'A') - encryptionKey + 26) % 26 + 'A');
+        }
+        return new String(inputArr);
     }
 
 
-
-
-    public void setEncryptionKey(int encryptionKey) {
-        this.encryptionKey = encryptionKey;
-    }
-    public int getEncryptionKey() {return encryptionKey;}
+    public void setEncryptionKey(int encryptionKey) {this.encryptionKey = encryptionKey;}
 }

@@ -1,31 +1,33 @@
+import java.util.Objects;
 
 
-// This is a dummy Controller, so the View compiles
 public class Controller {
-    private View view;
-    private EncryptionEngine encryptionEngine;
+    private final View view;
+    private final EncryptionEngine encryptionEngine;
+    private final Validator validator;
 
     public Controller() {
         this.view = new View(this);
         this.encryptionEngine = new EncryptionEngine(this);
+        this.validator = new Validator(this);
     }
 
-    public void encryptButtonClicked(){
+    public void buttonClicked(String buttonText) {
+        String encryptionKey = view.getEncryptionKey();
+        String inputText = view.getInputText();
 
-        view.setOutputText("");
-        view.getEncryptionKey();
-
-        
-        view.setOutputText(encryptionEngine.encrypt(view.getInputText()));
-    }
-
-    public void decryptButtonClicked(){
-
-        view.setOutputText("");
-        view.getEncryptionKey();
-
-
-        view.setOutputText(encryptionEngine.decrypt(view.getInputText()));
+        if(validator.validateEncryptionKey(encryptionKey)) {
+            encryptionEngine.setEncryptionKey(Integer.parseInt(encryptionKey));
+            if (validator.validateInputText(inputText)) {
+                view.setOutputText(Objects.equals(buttonText, "encrypt")
+                        ? encryptionEngine.encrypt(inputText)
+                        : encryptionEngine.decrypt(inputText));
+            } else {
+                view.errorMessage("Invalid input");
+            }
+        } else {
+            view.errorMessage("Invalid encryption key");
+        }
     }
 
 }
