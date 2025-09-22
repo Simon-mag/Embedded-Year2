@@ -1,17 +1,15 @@
-
+package main;
 
 public class EncryptionEngine {
 
     private Controller controller;
     private int encryptionKey;
 
-
     public EncryptionEngine(Controller controller) {
         this.controller = controller;
     }
 
     public String encrypt(String inputText) {
-
         char[] inputArr = inputText.toCharArray();
         for (int  i = 0; i < inputArr.length; i++) {
             if(inputArr[i] == ' '){continue;}
@@ -29,6 +27,6 @@ public class EncryptionEngine {
         return new String(inputArr);
     }
 
-
+    public int getEncryptionKey(){return encryptionKey;}
     public void setEncryptionKey(int encryptionKey) {this.encryptionKey = encryptionKey;}
 }
