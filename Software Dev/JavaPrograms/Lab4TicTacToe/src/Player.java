@@ -6,13 +6,18 @@ public class Player {
     private int score;
     private String symbol;
 
+
     Player(String symbol){
         score = 0;
         this.symbol = symbol;
     }
 
-    void executeMove(JButton buttonPressed){
-        //RuleEngine
+    public void makeMove(int row, int col, RuleEngine ruleEngine) throws RuntimeException{
+        try {
+            ruleEngine.executeMove(row, col);
+        } catch (RuntimeException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     void increaseScore(){++score;}
@@ -21,4 +26,5 @@ public class Player {
     String getSymbol(){return symbol;}
 
     void setSymbol(String newSymbol){symbol = newSymbol;}
+
 }
