@@ -17,21 +17,15 @@ public class RuleEngine {
 
         if(board.isEmpty(row,col)){
             board.move(currentPlayer.getSymbol(), row, col);
-            //check if the player won
-            if(board.isWinningMove(currentPlayer, row, col))
-                updateScore(currentPlayer);
-
-            nextTurn();
-
         } else {
             throw new RuntimeException("Can't place marker here!");
         }
     }
 
 
-    private void updateScore(Player player){player.increaseScore();}
-    private void nextTurn(){currentPlayerIndex =  (currentPlayerIndex + 1) % players.size();}
+    public void updateScore(Player player){player.increaseScore();}
+    public void nextTurn(){currentPlayerIndex =  (currentPlayerIndex + 1) % players.size();}
 
-    public Player getCurrentPlayer(){return players.get(currentPlayerIndex);}
     public Board getBoard(){return board;}
+    public Player getCurrentPlayer(){return players.get(currentPlayerIndex);}
 }

@@ -2,29 +2,27 @@ import javax.swing.*;
 
 public class Player {
 
-    private Controller controller;
     private int score;
-    private String symbol;
+    private final String symbol;
+    private final int number;
 
 
-    Player(String symbol){
+    Player(int number,String symbol){
         score = 0;
         this.symbol = symbol;
+        this.number = number;
     }
 
-    public void makeMove(int row, int col, RuleEngine ruleEngine) throws RuntimeException{
-        try {
-            ruleEngine.executeMove(row, col);
-        } catch (RuntimeException e) {
-            throw new RuntimeException(e);
-        }
+    public void makeMove(int row, int col, RuleEngine ruleEngine) throws RuntimeException {
+        ruleEngine.executeMove(row, col);
     }
 
     void increaseScore(){++score;}
-    void resetScore(){score = 0;}
+    //void resetScore(){score = 0;}
 
+    int getScore(){return score;}
+    int getNumber(){return number;}
     String getSymbol(){return symbol;}
-
-    void setSymbol(String newSymbol){symbol = newSymbol;}
+    //void setSymbol(String newSymbol){symbol = newSymbol;}
 
 }
