@@ -18,11 +18,8 @@ public class Player {
     }
 
     void increaseScore(){++score;}
-    //void resetScore(){score = 0;}
-
     int getScore(){return score;}
     int getNumber(){return number;}
     String getSymbol(){return symbol;}
-    //void setSymbol(String newSymbol){symbol = newSymbol;}
 
 }

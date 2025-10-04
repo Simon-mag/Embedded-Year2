@@ -2,9 +2,9 @@ import java.util.ArrayList;
 
 public class RuleEngine {
 
-    private ArrayList<Player> players;
+    private final ArrayList<Player> players;
     private int currentPlayerIndex;
-    private Board board;
+    private final Board board;
 
     RuleEngine(ArrayList<Player> players,int rows, int columns){
         this.players = players;
@@ -22,9 +22,15 @@ public class RuleEngine {
         }
     }
 
+    public boolean checkForWinner(Player player){
+        return board.isWinningMove(player.getSymbol());
+    }
+    public boolean checkIsDraw(){
+        return board.isDraw();
+    }
 
     public void updateScore(Player player){player.increaseScore();}
-    public void nextTurn(){currentPlayerIndex =  (currentPlayerIndex + 1) % players.size();}
+    public void nextTurn(){currentPlayerIndex = (currentPlayerIndex + 1) % players.size();}
 
     public Board getBoard(){return board;}
     public Player getCurrentPlayer(){return players.get(currentPlayerIndex);}

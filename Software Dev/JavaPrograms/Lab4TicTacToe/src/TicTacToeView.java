@@ -5,27 +5,24 @@ import java.io.Serial;
 public class TicTacToeView extends JFrame {
     @Serial
     private static final long serialVersionUID = 1L;
-    private Controller controller;
-    int rows = 3;
-    int cols = 3;
 
+    private final Controller controller;
     private final JPanel gridPanel;
     private final JPanel playerPanel;
-    private JLabel playerTurnLabel;
-    private JLabel player1ScoreLabel;
-    private JLabel player2ScoreLabel;
+    private final JLabel playerTurnLabel;
+    private final JLabel player1ScoreLabel;
+    private final JLabel player2ScoreLabel;
 
 
-    TicTacToeView(Controller controller){
+    TicTacToeView(Controller controller,int rows,int cols) {
         super("Tic-Tac-Toe");
         this.controller = controller;
         setSize(1200,800);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout());
 
         // Adding Panel with all the Buttons //
-        gridPanel = new JPanel();
-        gridPanel.setLayout(new GridLayout(rows,cols));
+        gridPanel = new JPanel(new GridLayout(rows,cols));
         for(int r = 0; r <rows; r++){
             for(int c = 0; c <cols; c++){
                 GameButton button = new GameButton(r, c);
@@ -39,6 +36,7 @@ public class TicTacToeView extends JFrame {
                 gridPanel.add(button);
             }
         }
+        // ********************************************************** //
 
         // Creating 2 labels for displaying score of players //
         player1ScoreLabel = new JLabel("Player 1 Score: 0");
@@ -47,6 +45,7 @@ public class TicTacToeView extends JFrame {
         player2ScoreLabel = new JLabel("Player 2 Score: 0");
         player2ScoreLabel.setFont(new Font("Arial", Font.BOLD, 30));
         player2ScoreLabel.setBorder(BorderFactory.createEmptyBorder(0,0,0,60));
+        // ********************************************************** //
 
         // Creating a label displaying player turn //
         playerPanel = new JPanel();
@@ -60,11 +59,21 @@ public class TicTacToeView extends JFrame {
         playerPanel.add(playerTurnLabel, BorderLayout.CENTER);
         playerPanel.add(player1ScoreLabel, BorderLayout.WEST);
         playerPanel.add(player2ScoreLabel, BorderLayout.EAST);
+        // ********************************************************** //
 
         // Adding button and players turn panel on the frame (this) //
         this.add(playerPanel,BorderLayout.NORTH);
         this.add(gridPanel,BorderLayout.CENTER);
+        // ********************************************************** //
 
+        // Reopen the menu on close //
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosed(java.awt.event.WindowEvent e) {
+                SwingUtilities.invokeLater(TicTacToeMenu::new);
+            }
+        });
+        // ********************************************************** //
 
         setVisible(true);
     }
@@ -81,7 +90,7 @@ public class TicTacToeView extends JFrame {
     public void displayMessage(String message){
         JOptionPane.showMessageDialog(this,
                 message,
-                " ",
+                "Notice",
                 JOptionPane.INFORMATION_MESSAGE
         );
     }

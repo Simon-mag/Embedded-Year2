@@ -14,7 +14,7 @@ public class Controller{
         players.add(new Player(2, "0"));
 
         ruleEngine = new RuleEngine(players,rows,cols);
-        ticTacToeView = new TicTacToeView(this);
+        ticTacToeView = new TicTacToeView(this,rows,cols);
     }
 
     public void buttonClicked(ActionEvent event){
@@ -29,29 +29,27 @@ public class Controller{
                     clickedButton.col,
                     ruleEngine
             );
+
             //check if someone won//
-            if(ruleEngine.getBoard().isWinningMove(
-                    currentPlayer,
-                    clickedButton.row,
-                    clickedButton.col)
-            ){
+            if (ruleEngine.checkForWinner(currentPlayer)) {
                 ticTacToeView.displayMessage("Player " + currentPlayerNumber + " wins!");
                 ruleEngine.updateScore(currentPlayer);
                 ticTacToeView.updateScore(
                         currentPlayerNumber,
-                        currentPlayer.getScore()
-                );
-                // Reset Board
+                        currentPlayer.getScore());
                 ruleEngine.getBoard().resetBoard();
             }
-            ruleEngine.nextTurn();
 
-            // Update player Turn label //
-            ticTacToeView.setPlayerTurnText(
-                    ruleEngine.getCurrentPlayer().getNumber(),
-                    ruleEngine.getCurrentPlayer().getSymbol()
-            );
-
+            // Check if it was a draw, otherwise progress turn and update label //
+            if (ruleEngine.checkIsDraw()) {
+            ruleEngine.getBoard().resetBoard();
+            ticTacToeView.displayMessage("It's a tie!");
+            } else {
+                ruleEngine.nextTurn();
+                ticTacToeView.setPlayerTurnText(
+                        ruleEngine.getCurrentPlayer().getNumber(),
+                        ruleEngine.getCurrentPlayer().getSymbol());
+            }
         } catch (RuntimeException e){
             ticTacToeView.displayError(e.getMessage());
         }
@@ -60,6 +58,4 @@ public class Controller{
     public void addButtonToBoard(JButton button, int row, int col){
         ruleEngine.getBoard().getGameGrid()[row][col] = button;
     }
-
-
 }
