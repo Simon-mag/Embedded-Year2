@@ -16,7 +16,6 @@ public class TicTacToeView extends JFrame {
 
     TicTacToeView(Controller controller,int rows,int cols) {
         super("Tic-Tac-Toe");
-        this.controller = controller;
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout());
 
@@ -35,16 +34,17 @@ public class TicTacToeView extends JFrame {
                 gridPanel.add(button);
             }
         }
+        this.add(gridPanel,BorderLayout.CENTER);
         // ********************************************************** //
 
         // Creating 3 labels for displaying score and turn of players //
         player1ScoreLabel = new JLabel("P1 Score: 0", SwingConstants.CENTER);
-        player1ScoreLabel.setFont(new Font("Arial", Font.BOLD, 20));        player1ScoreLabel.setBorder(BorderFactory.createEmptyBorder(0,0,0,0));
-        player2ScoreLabel = new JLabel("P2 Score: 0", SwingConstants.CENTER);
-        player2ScoreLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        player1ScoreLabel.setFont(new Font("Arial", Font.BOLD, 20));
         playerTurnLabel = new JLabel("",SwingConstants.CENTER);
         setPlayerTurnText(1, "X");
         playerTurnLabel.setFont(new Font("Arial", Font.BOLD, 25));
+        player2ScoreLabel = new JLabel("P2 Score: 0", SwingConstants.CENTER);
+        player2ScoreLabel.setFont(new Font("Arial", Font.BOLD, 20));
         // ********************************************************** //
 
         // Creating a label displaying player turn //
@@ -55,11 +55,7 @@ public class TicTacToeView extends JFrame {
         playerPanel.add(player1ScoreLabel);
         playerPanel.add(playerTurnLabel);
         playerPanel.add(player2ScoreLabel);
-        // ********************************************************** //
-
-        // Adding button and players turn panel on the frame (this) //
         this.add(playerPanel,BorderLayout.NORTH);
-        this.add(gridPanel,BorderLayout.CENTER);
         // ********************************************************** //
 
         // Reopen the menu on close //
