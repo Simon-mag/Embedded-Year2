@@ -17,7 +17,6 @@ public class TicTacToeView extends JFrame {
     TicTacToeView(Controller controller,int rows,int cols) {
         super("Tic-Tac-Toe");
         this.controller = controller;
-        setSize(1200,800);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout());
 
@@ -28,7 +27,7 @@ public class TicTacToeView extends JFrame {
                 GameButton button = new GameButton(r, c);
                 button.setBackground(Color.BLACK);
                 button.setForeground(Color.YELLOW);
-                button.setFont(new Font("Arial", Font.BOLD, 50));
+                button.setFont(new Font("Arial", Font.BOLD, 40));
                 button.setPreferredSize(new Dimension(100,100));
                 button.setOpaque(true);
                 button.addActionListener(controller::buttonClicked);
@@ -38,27 +37,24 @@ public class TicTacToeView extends JFrame {
         }
         // ********************************************************** //
 
-        // Creating 2 labels for displaying score of players //
-        player1ScoreLabel = new JLabel("Player 1 Score: 0");
-        player1ScoreLabel.setFont(new Font("Arial", Font.BOLD, 30));
-        player1ScoreLabel.setBorder(BorderFactory.createEmptyBorder(0,60,0,0));
-        player2ScoreLabel = new JLabel("Player 2 Score: 0");
-        player2ScoreLabel.setFont(new Font("Arial", Font.BOLD, 30));
-        player2ScoreLabel.setBorder(BorderFactory.createEmptyBorder(0,0,0,60));
+        // Creating 3 labels for displaying score and turn of players //
+        player1ScoreLabel = new JLabel("P1 Score: 0", SwingConstants.CENTER);
+        player1ScoreLabel.setFont(new Font("Arial", Font.BOLD, 20));        player1ScoreLabel.setBorder(BorderFactory.createEmptyBorder(0,0,0,0));
+        player2ScoreLabel = new JLabel("P2 Score: 0", SwingConstants.CENTER);
+        player2ScoreLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        playerTurnLabel = new JLabel("",SwingConstants.CENTER);
+        setPlayerTurnText(1, "X");
+        playerTurnLabel.setFont(new Font("Arial", Font.BOLD, 25));
         // ********************************************************** //
 
         // Creating a label displaying player turn //
-        playerPanel = new JPanel();
-        playerPanel.setLayout(new BorderLayout());
-        playerPanel.setPreferredSize(new Dimension(150,50));
+        playerPanel = new JPanel(new GridLayout(1,3));
+        playerPanel.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 10));
         playerPanel.setBackground(Color.ORANGE);
-        playerTurnLabel = new JLabel("",SwingConstants.CENTER);
-        setPlayerTurnText(1, "X");
-        playerTurnLabel.setFont(new Font("Arial", Font.BOLD, 40));
 
-        playerPanel.add(playerTurnLabel, BorderLayout.CENTER);
-        playerPanel.add(player1ScoreLabel, BorderLayout.WEST);
-        playerPanel.add(player2ScoreLabel, BorderLayout.EAST);
+        playerPanel.add(player1ScoreLabel);
+        playerPanel.add(playerTurnLabel);
+        playerPanel.add(player2ScoreLabel);
         // ********************************************************** //
 
         // Adding button and players turn panel on the frame (this) //
@@ -75,6 +71,8 @@ public class TicTacToeView extends JFrame {
         });
         // ********************************************************** //
 
+        pack();
+        setLocationRelativeTo(null);
         setVisible(true);
     }
 
@@ -96,7 +94,7 @@ public class TicTacToeView extends JFrame {
     }
 
     public void setPlayerTurnText(int playerNumber, String playerSymbol){
-        playerTurnLabel.setText("Player " +
+        playerTurnLabel.setText("P" +
                 playerNumber + "'s Turn (" +
                 playerSymbol + ")"
         );
@@ -104,9 +102,9 @@ public class TicTacToeView extends JFrame {
 
     public void updateScore(int playerNumber, int score){
         if(playerNumber == 1)
-            player1ScoreLabel.setText("Player 1 Score: " + score);
+            player1ScoreLabel.setText("P1 Score: " + score);
         else
-            player2ScoreLabel.setText("Player 2 Score: " + score);
+            player2ScoreLabel.setText("P2 Score: " + score);
     }
 
 }

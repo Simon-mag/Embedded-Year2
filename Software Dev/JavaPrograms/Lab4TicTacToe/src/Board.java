@@ -5,10 +5,10 @@ public class Board {
 
     private final JButton[][] gameGrid;
 
-    Board (int rows, int col){
-        gameGrid = new JButton[rows][col];
+    Board (int rows, int cols){
+        gameGrid = new JButton[rows][cols];
         for(int r = 0 ; r < rows; ++r)
-            for(int c = 0; c < col; ++c){
+            for(int c = 0; c < cols; ++c){
                 gameGrid[r][c]= new JButton(" ");
             }
     }

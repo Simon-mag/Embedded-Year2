@@ -20,13 +20,13 @@ public class TicTacToeMenu extends JFrame {
     public TicTacToeMenu() {
         super("Tic-Tac-Toe Menu");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(800,600);
         setLayout(new BorderLayout());
 
         // Adding buttons on the bottom panel //
         buttonPanel = new JPanel();
         playButton = new JButton("Play");
         playButton.setPreferredSize(new Dimension(100, 50));
+        getRootPane().setDefaultButton(playButton);
         exitButton = new JButton("Exit");
         exitButton.setPreferredSize(new Dimension(100, 50));
         buttonPanel.add(playButton);
@@ -49,11 +49,13 @@ public class TicTacToeMenu extends JFrame {
         chooseGridSizeLabel.setFont(new Font("Arial", Font.BOLD, 20));
         chooseGridSize = new JTextField();
         chooseGridSize.setPreferredSize(new Dimension(200, 30));
+        chooseGridSize.setMinimumSize(new Dimension(100, 30));
         chooseGridSize.setFont(new Font("Arial", Font.BOLD, 20));
 
         // Row 1: Grid Size //
         gbc.gridx = 0;
         gbc.gridy = 1;
+        gbc.weightx = 0.0;
         gbc.anchor = GridBagConstraints.EAST;
         textFieldPanel.add(chooseGridSizeLabel, gbc);
 
@@ -80,27 +82,29 @@ public class TicTacToeMenu extends JFrame {
         // ********************************************************** //
 
         // Make the buttons react correctly to Enter key //
-        playButton.getInputMap(JComponent.WHEN_FOCUSED)
-                .put(KeyStroke.getKeyStroke("ENTER"), "pressed");
-        playButton.getActionMap()
-                .put("pressed", new AbstractAction() {
-                    @Override
-                    public void actionPerformed(ActionEvent e) {
-                        playButton.doClick();
-                    }});
-        exitButton.getInputMap(JComponent.WHEN_FOCUSED)
-                .put(KeyStroke.getKeyStroke("ENTER"), "pressed");
-        exitButton.getActionMap()
-                .put("pressed", new AbstractAction() {
-                    @Override
-                    public void actionPerformed(ActionEvent e) {
-                        exitButton.doClick();
-                    }});
-        // ********************************************************** //
+//        playButton.getInputMap(JComponent.WHEN_FOCUSED)
+//                .put(KeyStroke.getKeyStroke("ENTER"), "pressed");
+//        playButton.getActionMap()
+//                .put("pressed", new AbstractAction() {
+//                    @Override
+//                    public void actionPerformed(ActionEvent e) {
+//                        playButton.doClick();
+//                    }});
+//        exitButton.getInputMap(JComponent.WHEN_FOCUSED)
+//                .put(KeyStroke.getKeyStroke("ENTER"), "pressed");
+//        exitButton.getActionMap()
+//                .put("pressed", new AbstractAction() {
+//                    @Override
+//                    public void actionPerformed(ActionEvent e) {
+//                        exitButton.doClick();
+//                    }});
+//        // ********************************************************** //
+
+        pack();
+        setLocationRelativeTo(null);
 
         setVisible(true);
     }
-
 
     public class MenuListener implements ActionListener {
         @Override

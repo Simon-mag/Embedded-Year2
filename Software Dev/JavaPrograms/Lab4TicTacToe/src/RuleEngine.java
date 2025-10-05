@@ -6,9 +6,9 @@ public class RuleEngine {
     private int currentPlayerIndex;
     private final Board board;
 
-    RuleEngine(ArrayList<Player> players,int rows, int columns){
+    RuleEngine(ArrayList<Player> players,int rows, int cols){
         this.players = players;
-        board = new Board(rows, columns);
+        board = new Board(rows, cols);
         currentPlayerIndex = 0;
     }
 

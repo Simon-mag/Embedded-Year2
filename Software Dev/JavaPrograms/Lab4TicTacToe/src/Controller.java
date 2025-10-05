@@ -25,8 +25,8 @@ public class Controller{
         try {
             // try to make a move //
             currentPlayer.makeMove(
-                    clickedButton.row,
-                    clickedButton.col,
+                    clickedButton.getRow(),
+                    clickedButton.getCol(),
                     ruleEngine
             );
 
