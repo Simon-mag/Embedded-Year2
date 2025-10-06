@@ -111,10 +111,15 @@ public class TicTacToeMenu extends JFrame {
         public void actionPerformed(ActionEvent e){
             if(e.getSource() == playButton){
                 try{
-                    int input = Integer.parseInt(chooseGridSize.getText());
-                    if(validateGridInput(input)){
+                    int gridSize = Integer.parseInt(chooseGridSize.getText());
+                    if(validateGridInput(gridSize)){
+                        int amountOfPlayers = Integer.parseInt(JOptionPane.showInputDialog("Enter number of players:"));
                         TicTacToeMenu.this.dispose();
-                        Controller controller = new Controller(input,input);
+                        Controller controller = new Controller(
+                                gridSize,
+                                gridSize,
+                                amountOfPlayers
+                        );
                     }
                     else
                         throw new InputMismatchException("Invalid Grid Size");
@@ -132,7 +137,7 @@ public class TicTacToeMenu extends JFrame {
         }
 
         private boolean validateGridInput(int input){
-            return (input < 10 && input > 2);
+            return (input > 2 && input < 10);
         }
     }
 }

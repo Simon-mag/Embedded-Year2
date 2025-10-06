@@ -1,6 +1,8 @@
 import javax.swing.*;
 import java.awt.*;
 import java.io.Serial;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TicTacToeView extends JFrame {
     @Serial
@@ -10,12 +12,12 @@ public class TicTacToeView extends JFrame {
     private final JPanel gridPanel;
     private final JPanel playerPanel;
     private final JLabel playerTurnLabel;
-    private final JLabel player1ScoreLabel;
-    private final JLabel player2ScoreLabel;
+    private final List<JLabel> playerScoreLabels;
 
 
     TicTacToeView(Controller controller,int rows,int cols) {
         super("Tic-Tac-Toe");
+        this.controller = controller;
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout());
 
@@ -37,25 +39,25 @@ public class TicTacToeView extends JFrame {
         this.add(gridPanel,BorderLayout.CENTER);
         // ********************************************************** //
 
-        // Creating 3 labels for displaying score and turn of players //
-        player1ScoreLabel = new JLabel("P1 Score: 0", SwingConstants.CENTER);
-        player1ScoreLabel.setFont(new Font("Arial", Font.BOLD, 20));
-        playerTurnLabel = new JLabel("",SwingConstants.CENTER);
-        setPlayerTurnText(1, "X");
-        playerTurnLabel.setFont(new Font("Arial", Font.BOLD, 25));
-        player2ScoreLabel = new JLabel("P2 Score: 0", SwingConstants.CENTER);
-        player2ScoreLabel.setFont(new Font("Arial", Font.BOLD, 20));
-        // ********************************************************** //
-
-        // Creating a label displaying player turn //
-        playerPanel = new JPanel(new GridLayout(1,3));
-        playerPanel.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 10));
+        // Creating a top panel for player scores and current turn //
+        playerScoreLabels = new ArrayList<>();
+        int amountOfPlayers = controller.getRuleEngine().getPlayers().size();
+        playerPanel = new JPanel(new GridLayout(1, amountOfPlayers + 1));
+        playerPanel.setBorder(BorderFactory.createEmptyBorder(10,30,10,10));
         playerPanel.setBackground(Color.ORANGE);
 
-        playerPanel.add(player1ScoreLabel);
+        for(int i = 1; i <= amountOfPlayers; i++){
+            JLabel scoreLabel = new JLabel("P" + i + " Score: 0", SwingConstants.CENTER);
+            setFont(new Font("Arial", Font.BOLD, 20));
+            playerScoreLabels.add(scoreLabel);
+            playerPanel.add(scoreLabel);
+        }
+
+        playerTurnLabel = new JLabel("", SwingConstants.CENTER);
+        playerTurnLabel.setFont(new Font("Arial", Font.BOLD, 25));
+        setPlayerTurnText(1, "A");
         playerPanel.add(playerTurnLabel);
-        playerPanel.add(player2ScoreLabel);
-        this.add(playerPanel,BorderLayout.NORTH);
+        add(playerPanel, BorderLayout.NORTH);
         // ********************************************************** //
 
         // Reopen the menu on close //
@@ -97,10 +99,8 @@ public class TicTacToeView extends JFrame {
     }
 
     public void updateScore(int playerNumber, int score){
-        if(playerNumber == 1)
-            player1ScoreLabel.setText("P1 Score: " + score);
-        else
-            player2ScoreLabel.setText("P2 Score: " + score);
-    }
+        if (playerNumber >= 1 && playerNumber <= playerScoreLabels.size()) {
+            playerScoreLabels.get(playerNumber - 1).setText("P" + playerNumber + " Score: " + score);
+        } }
 
 }

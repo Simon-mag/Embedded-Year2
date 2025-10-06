@@ -33,5 +33,6 @@ public class RuleEngine {
     public void nextTurn(){currentPlayerIndex = (currentPlayerIndex + 1) % players.size();}
 
     public Board getBoard(){return board;}
+    public ArrayList<Player> getPlayers() {return players;}
     public Player getCurrentPlayer(){return players.get(currentPlayerIndex);}
 }

@@ -8,13 +8,17 @@ public class Controller{
     private final TicTacToeView ticTacToeView;
     private final RuleEngine ruleEngine;
 
-    Controller(int rows,int cols){
-        ArrayList<Player> players = new ArrayList<>();
-        players.add(new Player(1, "X"));
-        players.add(new Player(2, "0"));
-
-        ruleEngine = new RuleEngine(players,rows,cols);
-        ticTacToeView = new TicTacToeView(this,rows,cols);
+    Controller(int rows,int cols, int amountOfPlayers){
+        this.ruleEngine = new RuleEngine(
+                createPlayers(amountOfPlayers),
+                rows,
+                cols
+        );
+        this.ticTacToeView = new TicTacToeView(
+                this,
+                rows,
+                cols
+        );
     }
 
     public void buttonClicked(ActionEvent event){
@@ -58,4 +62,15 @@ public class Controller{
     public void addButtonToBoard(JButton button, int row, int col){
         ruleEngine.getBoard().getGameGrid()[row][col] = button;
     }
+
+    private ArrayList<Player> createPlayers(int amountOfPlayers){
+        ArrayList<Player> players = new ArrayList<>();
+        for(int i = 1; i <= amountOfPlayers; ++i){
+            String symbol = String.valueOf((char) ('A' + i - 1));
+            players.add(new Player(i, symbol));
+        }
+        return players;
+    }
+
+    public RuleEngine getRuleEngine(){return ruleEngine;}
 }

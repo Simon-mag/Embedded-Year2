@@ -13,7 +13,7 @@ public class Board {
             }
     }
 
-    public void move(String playerSymbol,int r, int c){
+    public void move(String playerSymbol, int r, int c){
         gameGrid[r][c].setText(playerSymbol);
     }
 
@@ -21,7 +21,7 @@ public class Board {
         return gameGrid[r][c].getText().equals(" ");
     }
 
-    public boolean isWinningMove(String  playerSymbol){
+    public boolean isWinningMove(String playerSymbol){
         int size = gameGrid.length;
 
         // Row win //
@@ -40,6 +40,9 @@ public class Board {
 
         // right to left diagonal win //
         return IntStream.range(0, size).allMatch(i -> gameGrid[i][size - 1 - i].getText().equals(playerSymbol));
+    }
+    public boolean didPlayerWin(){
+        return true;
     }
 
     public boolean isDraw(){
