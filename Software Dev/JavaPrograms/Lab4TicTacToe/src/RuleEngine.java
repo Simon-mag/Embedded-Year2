@@ -5,11 +5,13 @@ public class RuleEngine {
     private final ArrayList<Player> players;
     private int currentPlayerIndex;
     private final Board board;
+    private final int inARowToWin;
 
-    RuleEngine(ArrayList<Player> players,int rows, int cols){
+    RuleEngine(ArrayList<Player> players,int rows, int cols,int inARowToWin) {
         this.players = players;
         board = new Board(rows, cols);
         currentPlayerIndex = 0;
+        this.inARowToWin = inARowToWin;
     }
 
     public void executeMove(int row, int col) throws RuntimeException{
@@ -22,13 +24,8 @@ public class RuleEngine {
         }
     }
 
-    public boolean checkForWinner(Player player){
-        return board.isWinningMove(player.getSymbol());
-    }
-    public boolean checkIsDraw(){
-        return board.isDraw();
-    }
-
+    public boolean checkForWinner(Player player){return board.isWinningMove(player.getSymbol(), inARowToWin);}
+    public boolean checkIsDraw(){return board.isDraw();}
     public void updateScore(Player player){player.increaseScore();}
     public void nextTurn(){currentPlayerIndex = (currentPlayerIndex + 1) % players.size();}
 

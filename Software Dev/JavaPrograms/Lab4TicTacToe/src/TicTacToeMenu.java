@@ -13,8 +13,12 @@ public class TicTacToeMenu extends JFrame {
     private final JPanel buttonPanel;
     private final JPanel imagePanel;
     private final JTextField chooseGridSize;
+    private final JTextField choosePlayers;
+    private final JTextField chooseRule;
     private final JLabel title;
     private final JLabel chooseGridSizeLabel;
+    private final JLabel choosePlayersLabel;
+    private final JLabel chooseRuleLabel;
 
 
     public TicTacToeMenu() {
@@ -37,6 +41,7 @@ public class TicTacToeMenu extends JFrame {
         add(buttonPanel, BorderLayout.SOUTH);
         // ********************************************************** //
 
+
         // Adding text fields where user can type in grid size //
         textFieldPanel = new JPanel(new GridBagLayout());
         textFieldPanel.setBorder(BorderFactory.createEmptyBorder(10,100,50,100));
@@ -45,24 +50,57 @@ public class TicTacToeMenu extends JFrame {
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.anchor = GridBagConstraints.EAST;
 
-        chooseGridSizeLabel = new JLabel("Choose Grid Size: (3-9)");
+        chooseGridSizeLabel = new JLabel("Choose Grid Size:");
         chooseGridSizeLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        choosePlayersLabel = new JLabel("Choose Players:");
+        choosePlayersLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        chooseRuleLabel = new JLabel("Choose in a row rule:");
+        chooseRuleLabel.setFont(new Font("Arial", Font.BOLD, 20));
+
         chooseGridSize = new JTextField();
         chooseGridSize.setPreferredSize(new Dimension(200, 30));
-        chooseGridSize.setMinimumSize(new Dimension(100, 30));
+        chooseGridSize.setMinimumSize(new Dimension(200, 30));
         chooseGridSize.setFont(new Font("Arial", Font.BOLD, 20));
+        choosePlayers = new JTextField();
+        choosePlayers.setMinimumSize(new Dimension(200, 30));
+        choosePlayers.setPreferredSize(new Dimension(200, 30));
+        choosePlayers.setFont(new Font("Arial", Font.BOLD, 20));
+        chooseRule = new JTextField();
+        chooseRule.setMinimumSize(new Dimension(200, 30));
+        chooseRule.setPreferredSize(new Dimension(200, 30));
+        chooseRule.setFont(new Font("Arial", Font.BOLD, 20));
 
-        // Row 1: Grid Size //
+        // Put labels and text fields next to each other in 3 different rows (3x2) //
         gbc.gridx = 0;
         gbc.gridy = 1;
         gbc.weightx = 0.0;
-        gbc.anchor = GridBagConstraints.EAST;
         textFieldPanel.add(chooseGridSizeLabel, gbc);
 
         gbc.gridx = 1;
         gbc.gridy = 1;
         gbc.anchor = GridBagConstraints.WEST;
         textFieldPanel.add(chooseGridSize, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 2;
+        gbc.weightx = 0.0;
+        textFieldPanel.add(choosePlayersLabel, gbc);
+
+        gbc.gridx = 1;
+        gbc.gridy = 2;
+        gbc.anchor = GridBagConstraints.EAST;
+        textFieldPanel.add(choosePlayers, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 3;
+        gbc.weightx = 0.0;
+        textFieldPanel.add(chooseRuleLabel, gbc);
+
+        gbc.gridx = 1;
+        gbc.gridy = 3;
+        gbc.anchor = GridBagConstraints.WEST;
+        textFieldPanel.add(chooseRule, gbc);
+
         add(textFieldPanel, BorderLayout.CENTER);
         // ********************************************************** //
 
@@ -81,25 +119,6 @@ public class TicTacToeMenu extends JFrame {
         add(imagePanel, BorderLayout.NORTH);
         // ********************************************************** //
 
-        // Make the buttons react correctly to Enter key //
-//        playButton.getInputMap(JComponent.WHEN_FOCUSED)
-//                .put(KeyStroke.getKeyStroke("ENTER"), "pressed");
-//        playButton.getActionMap()
-//                .put("pressed", new AbstractAction() {
-//                    @Override
-//                    public void actionPerformed(ActionEvent e) {
-//                        playButton.doClick();
-//                    }});
-//        exitButton.getInputMap(JComponent.WHEN_FOCUSED)
-//                .put(KeyStroke.getKeyStroke("ENTER"), "pressed");
-//        exitButton.getActionMap()
-//                .put("pressed", new AbstractAction() {
-//                    @Override
-//                    public void actionPerformed(ActionEvent e) {
-//                        exitButton.doClick();
-//                    }});
-//        // ********************************************************** //
-
         pack();
         setLocationRelativeTo(null);
 
@@ -110,34 +129,54 @@ public class TicTacToeMenu extends JFrame {
         @Override
         public void actionPerformed(ActionEvent e){
             if(e.getSource() == playButton){
+                // Validate all the different inputs so the game makes sense //
                 try{
-                    int gridSize = Integer.parseInt(chooseGridSize.getText());
-                    if(validateGridInput(gridSize)){
-                        int amountOfPlayers = Integer.parseInt(JOptionPane.showInputDialog("Enter number of players:"));
-                        TicTacToeMenu.this.dispose();
-                        Controller controller = new Controller(
-                                gridSize,
-                                gridSize,
-                                amountOfPlayers
-                        );
-                    }
-                    else
-                        throw new InputMismatchException("Invalid Grid Size");
+                    int gridSize,amountOfPlayers,inARowToWin;
 
-                } catch (NumberFormatException | InputMismatchException ex) {
-                    JOptionPane.showMessageDialog(TicTacToeMenu.this,
-                            "Invalid input: " + chooseGridSize.getText() ,
-                            "Error",
+                    try{
+                        gridSize = Integer.parseInt(chooseGridSize.getText());
+                        if(gridSize < 3 || gridSize > 9){
+                            throw new InputMismatchException("Grid Size must be between 3 and 9");
+                        }
+                    } catch (NumberFormatException ex){
+                        throw new InputMismatchException("Grid Size must be a number");
+                    }
+
+                    try{
+                        amountOfPlayers = Integer.parseInt(choosePlayers.getText());
+                        if(amountOfPlayers < 1 || amountOfPlayers > 9){
+                            throw new InputMismatchException("Amount of players must be between 1 and 9");
+                        }
+                    } catch (NumberFormatException ex){
+                        throw new InputMismatchException("Amount of players must be a number");
+                    }
+
+                    try{
+                        inARowToWin = Integer.parseInt(chooseRule.getText());
+                        if(inARowToWin < 1 || inARowToWin > gridSize){
+                            throw new InputMismatchException("You have to choose between 1 and " + gridSize);
+                        }
+                    } catch (NumberFormatException ex){
+                        throw new InputMismatchException("Grid Size must be a number");
+                    }
+
+                    // Start the game //
+                    TicTacToeMenu.this.dispose();
+                    Controller controller = new Controller(gridSize,gridSize,amountOfPlayers,inARowToWin);
+
+                } catch (InputMismatchException ex) {
+                    JOptionPane.showMessageDialog(
+                            TicTacToeMenu.this,
+                            ex.getMessage(),
+                            "INVALID INPUT",
                             JOptionPane.ERROR_MESSAGE
                     );
                 }
+
             } else if (e.getSource() == exitButton) {
                 TicTacToeMenu.this.dispose();
             }
-        }
-
-        private boolean validateGridInput(int input){
-            return (input > 2 && input < 10);
+            // ***************************************************************************************** //
         }
     }
 }

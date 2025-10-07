@@ -1,62 +1,71 @@
 import javax.swing.*;
+import java.util.Arrays;
 import java.util.stream.IntStream;
 
 public class Board {
 
-    private final JButton[][] gameGrid;
+    private final String[][] gameGrid;
 
     Board (int rows, int cols){
-        gameGrid = new JButton[rows][cols];
-        for(int r = 0 ; r < rows; ++r)
-            for(int c = 0; c < cols; ++c){
-                gameGrid[r][c]= new JButton(" ");
-            }
+        gameGrid = new String[rows][cols];
+        resetBoard();
     }
 
     public void move(String playerSymbol, int r, int c){
-        gameGrid[r][c].setText(playerSymbol);
+        gameGrid[r][c] = playerSymbol;
     }
 
     public boolean isEmpty(int r, int c){
-        return gameGrid[r][c].getText().equals(" ");
+        return gameGrid[r][c].equals(" ");
     }
 
-    public boolean isWinningMove(String playerSymbol){
-        int size = gameGrid.length;
+    public boolean isWinningMove(String playerSymbol, int inARow){
+        int rows = gameGrid.length;
+        int cols = gameGrid[0].length;
 
-        // Row win //
-        if (IntStream.range(0, size).anyMatch(r ->
-                IntStream.range(0, size).allMatch(c -> gameGrid[r][c].getText().equals(playerSymbol))))
-            return true;
+        // Check bounds safely //
+        java.util.function.BiPredicate<Integer, Integer> inBounds =
+                (r, c) -> r >= 0 && r < rows && c >= 0 && c < cols;
 
-        // Column win //
-        if (IntStream.range(0, size).anyMatch(c ->
-                IntStream.range(0, size).allMatch(r -> gameGrid[r][c].getText().equals(playerSymbol))))
-            return true;
+        // Check for symbol then start from there //
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (!gameGrid[r][c].equals(playerSymbol)) continue;
 
-        // Left to right diagonal win //
-        if (IntStream.range(0, size).allMatch(i -> gameGrid[i][i].getText().equals(playerSymbol)))
-            return true;
+                int[][] directions = {{0, 1}, {1, 0}, {1, 1}, {1, -1}};
 
-        // right to left diagonal win //
-        return IntStream.range(0, size).allMatch(i -> gameGrid[i][size - 1 - i].getText().equals(playerSymbol));
-    }
-    public boolean didPlayerWin(){
-        return true;
+                for (int[] dir : directions) {
+                    int count = 1;
+                    int dr = dir[0], dc = dir[1];
+
+                    for (int step = 1; step < inARow; step++) {
+                        int nr = r + dr * step;
+                        int nc = c + dc * step;
+
+                        if (!inBounds.test(nr, nc)) break;
+                        if (!gameGrid[nr][nc].equals(playerSymbol)) break;
+                        count++;
+                    }
+
+                    if (count == inARow)
+                        return true;
+                }
+            }
+        }
+        return false;
     }
 
     public boolean isDraw(){
         int size = gameGrid.length;
         return IntStream.range(0, size)
                 .allMatch(r -> IntStream.range(0, size)
-                        .noneMatch(c -> gameGrid[r][c].getText().equals(" ")));
+                        .noneMatch(c -> gameGrid[r][c].equals(" ")));
     }
 
     public void resetBoard(){
-        for (JButton[] jButtons : gameGrid)
-            for(JButton jButton : jButtons)
-                jButton.setText(" ");
+        for(int r = 0 ; r < gameGrid.length; ++r)
+            Arrays.fill(gameGrid[r], " ");
     }
 
-    public JButton[][] getGameGrid(){ return gameGrid;}
+    public String[][] getGameGrid(){ return gameGrid; }
 }

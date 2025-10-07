@@ -13,11 +13,13 @@ public class TicTacToeView extends JFrame {
     private final JPanel playerPanel;
     private final JLabel playerTurnLabel;
     private final List<JLabel> playerScoreLabels;
+    private final GameButton[][] buttonGrid;
 
 
-    TicTacToeView(Controller controller,int rows,int cols) {
+    TicTacToeView(Controller controller, int rows, int cols) {
         super("Tic-Tac-Toe");
         this.controller = controller;
+        buttonGrid = new GameButton[rows][cols];
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout());
 
@@ -32,7 +34,7 @@ public class TicTacToeView extends JFrame {
                 button.setPreferredSize(new Dimension(100,100));
                 button.setOpaque(true);
                 button.addActionListener(controller::buttonClicked);
-                controller.addButtonToBoard(button,r,c);
+                buttonGrid[r][c] = button;
                 gridPanel.add(button);
             }
         }
@@ -42,6 +44,7 @@ public class TicTacToeView extends JFrame {
         // Creating a top panel for player scores and current turn //
         playerScoreLabels = new ArrayList<>();
         int amountOfPlayers = controller.getRuleEngine().getPlayers().size();
+
         playerPanel = new JPanel(new GridLayout(1, amountOfPlayers + 1));
         playerPanel.setBorder(BorderFactory.createEmptyBorder(10,30,10,10));
         playerPanel.setBackground(Color.ORANGE);
@@ -101,6 +104,17 @@ public class TicTacToeView extends JFrame {
     public void updateScore(int playerNumber, int score){
         if (playerNumber >= 1 && playerNumber <= playerScoreLabels.size()) {
             playerScoreLabels.get(playerNumber - 1).setText("P" + playerNumber + " Score: " + score);
-        } }
+        }
+    }
 
+    public void renderBoard(Board board){
+        String[][] grid = board.getGameGrid();
+        for(int r = 0; r < grid.length; r++){
+            for(int c = 0; c < grid[0].length; c++){
+                buttonGrid[r][c].setText(grid[r][c]);
+            }
+        }
+    }
+
+    public GameButton[][] getButtonGrid(){return buttonGrid;}
 }

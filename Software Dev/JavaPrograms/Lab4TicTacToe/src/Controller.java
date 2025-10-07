@@ -8,11 +8,13 @@ public class Controller{
     private final TicTacToeView ticTacToeView;
     private final RuleEngine ruleEngine;
 
-    Controller(int rows,int cols, int amountOfPlayers){
+    Controller(int rows, int cols, int amountOfPlayers, int inARowToWin){
+//      int rows = 3; int cols = 3; int amountOfPlayers = 2; int inARowToWin = 3;
         this.ruleEngine = new RuleEngine(
                 createPlayers(amountOfPlayers),
                 rows,
-                cols
+                cols,
+                inARowToWin
         );
         this.ticTacToeView = new TicTacToeView(
                 this,
@@ -25,14 +27,11 @@ public class Controller{
         GameButton clickedButton = (GameButton)event.getSource();
         Player currentPlayer = ruleEngine.getCurrentPlayer();
         int currentPlayerNumber = currentPlayer.getNumber();
+        int row = clickedButton.getRow();
+        int col = clickedButton.getCol();
 
         try {
-            // try to make a move //
-            currentPlayer.makeMove(
-                    clickedButton.getRow(),
-                    clickedButton.getCol(),
-                    ruleEngine
-            );
+            currentPlayer.makeMove(row, col, ruleEngine);
 
             //check if someone won//
             if (ruleEngine.checkForWinner(currentPlayer)) {
@@ -44,7 +43,7 @@ public class Controller{
                 ruleEngine.getBoard().resetBoard();
             }
 
-            // Check if it was a draw, otherwise progress turn and update label //
+            // Check if it was a draw, otherwise progress turn and update UI //
             if (ruleEngine.checkIsDraw()) {
             ruleEngine.getBoard().resetBoard();
             ticTacToeView.displayMessage("It's a tie!");
@@ -54,13 +53,10 @@ public class Controller{
                         ruleEngine.getCurrentPlayer().getNumber(),
                         ruleEngine.getCurrentPlayer().getSymbol());
             }
+            ticTacToeView.renderBoard(ruleEngine.getBoard());
         } catch (RuntimeException e){
             ticTacToeView.displayError(e.getMessage());
         }
-    }
-
-    public void addButtonToBoard(JButton button, int row, int col){
-        ruleEngine.getBoard().getGameGrid()[row][col] = button;
     }
 
     private ArrayList<Player> createPlayers(int amountOfPlayers){

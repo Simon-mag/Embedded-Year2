@@ -6,8 +6,6 @@ public class Player {
     private final String symbol;
     private final int number;
 
-
-
     Player(int number,String symbol){
         score = 0;
         this.symbol = symbol;
