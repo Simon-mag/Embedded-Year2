@@ -32,6 +32,7 @@ public class Controller{
 
         try {
             currentPlayer.makeMove(row, col, ruleEngine);
+            ticTacToeView.renderBoard(ruleEngine.getBoard());
 
             //check if someone won//
             if (ruleEngine.checkForWinner(currentPlayer)) {
@@ -41,6 +42,7 @@ public class Controller{
                         currentPlayerNumber,
                         currentPlayer.getScore());
                 ruleEngine.getBoard().resetBoard();
+                ticTacToeView.renderBoard(ruleEngine.getBoard());
             }
 
             // Check if it was a draw, otherwise progress turn and update UI //
@@ -53,7 +55,7 @@ public class Controller{
                         ruleEngine.getCurrentPlayer().getNumber(),
                         ruleEngine.getCurrentPlayer().getSymbol());
             }
-            ticTacToeView.renderBoard(ruleEngine.getBoard());
+
         } catch (RuntimeException e){
             ticTacToeView.displayError(e.getMessage());
         }
