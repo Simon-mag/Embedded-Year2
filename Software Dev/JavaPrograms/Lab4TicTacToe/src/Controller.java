@@ -27,11 +27,9 @@ public class Controller{
         GameButton clickedButton = (GameButton)event.getSource();
         Player currentPlayer = ruleEngine.getCurrentPlayer();
         int currentPlayerNumber = currentPlayer.getNumber();
-        int row = clickedButton.getRow();
-        int col = clickedButton.getCol();
 
         try {
-            currentPlayer.makeMove(row, col, ruleEngine);
+            ruleEngine.executeMove(clickedButton.getRow(), clickedButton.getCol());
             ticTacToeView.renderBoard(ruleEngine.getBoard());
 
             //check if someone won//

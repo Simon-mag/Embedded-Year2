@@ -12,10 +12,6 @@ public class Player {
         this.number = number;
     }
 
-    public void makeMove(int row, int col, RuleEngine ruleEngine) throws RuntimeException {
-        ruleEngine.executeMove(row, col);
-    }
-
     void increaseScore(){++score;}
     int getScore(){return score;}
     int getNumber(){return number;}

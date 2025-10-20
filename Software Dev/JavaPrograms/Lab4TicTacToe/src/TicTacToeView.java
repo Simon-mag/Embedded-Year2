@@ -63,15 +63,6 @@ public class TicTacToeView extends JFrame {
         add(playerPanel, BorderLayout.NORTH);
         // ********************************************************** //
 
-        // Reopen the menu on close //
-        addWindowListener(new java.awt.event.WindowAdapter() {
-            @Override
-            public void windowClosed(java.awt.event.WindowEvent e) {
-                SwingUtilities.invokeLater(TicTacToeMenu::new);
-            }
-        });
-        // ********************************************************** //
-
         pack();
         setLocationRelativeTo(null);
         setVisible(true);

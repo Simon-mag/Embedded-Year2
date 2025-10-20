@@ -6,7 +6,6 @@ import java.util.InputMismatchException;
 
 public class TicTacToeMenu extends JFrame {
 
-
     private final JButton playButton;
     private final JButton exitButton;
     private final JPanel textFieldPanel;
@@ -132,7 +131,6 @@ public class TicTacToeMenu extends JFrame {
                 // Validate all the different inputs so the game makes sense //
                 try{
                     int gridSize,amountOfPlayers,inARowToWin;
-
                     try{
                         gridSize = Integer.parseInt(chooseGridSize.getText());
                         if(gridSize < 3 || gridSize > 9){
@@ -145,7 +143,7 @@ public class TicTacToeMenu extends JFrame {
                     try{
                         amountOfPlayers = Integer.parseInt(choosePlayers.getText());
                         if(amountOfPlayers < 1 || amountOfPlayers > 9){
-                            throw new InputMismatchException("Amount of players must be between 1 and 9");
+                            throw new InputMismatchException("Amount of players: Must be between 1 and 9");
                         }
                     } catch (NumberFormatException ex){
                         throw new InputMismatchException("Amount of players must be a number");
@@ -154,10 +152,10 @@ public class TicTacToeMenu extends JFrame {
                     try{
                         inARowToWin = Integer.parseInt(chooseRule.getText());
                         if(inARowToWin < 1 || inARowToWin > gridSize){
-                            throw new InputMismatchException("You have to choose between 1 and " + gridSize);
+                            throw new InputMismatchException("Row Rule: You have to choose between 1 and " + gridSize);
                         }
                     } catch (NumberFormatException ex){
-                        throw new InputMismatchException("Grid Size must be a number");
+                        throw new InputMismatchException("Row rule has to be a number");
                     }
 
                     // Start the game //
