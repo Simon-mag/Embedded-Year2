@@ -1,6 +1,7 @@
 package simon.test.codelabs
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.DrawableRes
@@ -345,6 +346,9 @@ fun MySootheApp(windowSize: WindowSizeClass) {
     when (windowSize.widthSizeClass) {
         WindowWidthSizeClass.Compact -> {
             MySootheAppPortrait()
+        }
+        WindowWidthSizeClass.Medium -> {
+            MySootheAppLandscape()
         }
         WindowWidthSizeClass.Expanded -> {
             MySootheAppLandscape()
