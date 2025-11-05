@@ -1,7 +1,6 @@
 package simon.test.codelabs
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.DrawableRes
@@ -57,7 +56,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import simon.test.codelabs.R
 import simon.test.codelabs.ui.theme.CodeLabsTheme
 
 class MainActivity : ComponentActivity() {
@@ -75,6 +73,7 @@ class MainActivity : ComponentActivity() {
 // Step: Search bar - Modifiers
 @Composable
 fun SearchBar(
+    @StringRes search: Int,
     modifier: Modifier = Modifier
 ) {
     TextField(
@@ -91,7 +90,7 @@ fun SearchBar(
             focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant
         ),
         placeholder = {
-            Text(stringResource(R.string.placeholder_search))
+            Text(stringResource(search))
         },
         modifier = modifier
             .fillMaxWidth()
@@ -215,7 +214,10 @@ fun HomeSection(
 fun HomeScreen(modifier: Modifier = Modifier) {
     Column(modifier.verticalScroll(rememberScrollState())) {
         Spacer(Modifier.height(16.dp))
-        SearchBar(Modifier.padding(horizontal = 16.dp))
+        SearchBar(
+            search = R.string.placeholder_search,
+            Modifier.padding(horizontal = 16.dp)
+        )
         HomeSection(title = R.string.align_your_body) {
             AlignYourBodyRow()
         }
@@ -347,14 +349,13 @@ fun MySootheApp(windowSize: WindowSizeClass) {
         WindowWidthSizeClass.Compact -> {
             MySootheAppPortrait()
         }
-        WindowWidthSizeClass.Medium -> {
+        WindowWidthSizeClass.Medium, WindowWidthSizeClass.Expanded   -> {
             MySootheAppLandscape()
         }
         WindowWidthSizeClass.Expanded -> {
             MySootheAppLandscape()
         }
     }
-
 }
 
 
