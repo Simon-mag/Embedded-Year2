@@ -10,6 +10,7 @@ build/
 out/
 !gradle/wrapper/gradle-wrapper.jar
 
+
 # Local configuration
 local.properties
 
@@ -23,6 +24,7 @@ app/build/
 
 # Log files
 *.log
+*.toml
 
 # Java build directories
 target/
