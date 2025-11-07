@@ -24,7 +24,6 @@ app/build/
 
 # Log files
 *.log
-*.toml
 
 # Java build directories
 target/
