@@ -18,7 +18,7 @@ fun WellnessTasksList(
     ){
         items(
             items = list,
-            key = { task -> task.id}
+            key = { task -> task.id }
         ) {task ->
             WellnessTaskItem(
                 taskName = task.label,

@@ -67,7 +67,7 @@ fun WaterCounter(
 }
 @Composable
 fun StatefulCounter(modifier: Modifier = Modifier){
-    var count by rememberSaveable {mutableStateOf(0)}
+    var count by rememberSaveable {mutableIntStateOf(0)}
     StateLessCounter(count, {count++},modifier)
 }
 
