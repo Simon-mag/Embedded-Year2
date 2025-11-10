@@ -9,7 +9,7 @@ class WellnessViewModel: ViewModel() {
 
 
     fun changeTaskChecked(item: WellnessTask, checked: Boolean) =
-        _tasks.find { it.id == item.id}?.let {task ->
+        _tasks.find { it.id == item.id}?.let { task ->
             task.checked = checked
         }
     fun remove(item: WellnessTask) {
