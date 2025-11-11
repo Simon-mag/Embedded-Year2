@@ -87,46 +87,6 @@ fun StateLessCounter(
 }
 
 
-
-
-@Composable
-fun WaterCounterTemp(
-    modifier: Modifier = Modifier
-) {
-    Column(modifier = modifier.padding(16.dp)) {
-        var count by remember { mutableIntStateOf(0) }
-
-        if(count > 0) {
-            var showTask by remember { mutableStateOf(true) }
-            if(showTask) {
-                WellnessTaskItem(
-                    taskName = "Have you taken a 15 min walk today?",
-                    onClose = {}
-                )
-            }
-            Text(text = "Number of glasses: $count", modifier.padding(start = 16.dp))
-        }
-
-        Row(modifier = modifier.padding(all = 16.dp)) {
-            Button(
-                onClick = { count++ },
-                Modifier.padding(top = 8.dp, end = 8.dp),
-                enabled = count < 10
-            ) {
-                Text("Add one")
-            }
-
-            Button(
-                onClick = {count = 0},
-                Modifier.padding(top = 8.dp),
-            ) {
-                Text("Clear water count")
-            }
-        }
-    }
-}
-
-
 @Composable
 fun WellnessTaskItem(
     taskName: String, onClose: () -> Unit, modifier: Modifier = Modifier

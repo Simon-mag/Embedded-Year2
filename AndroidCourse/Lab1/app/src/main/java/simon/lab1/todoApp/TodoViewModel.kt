@@ -1,16 +1,24 @@
 package simon.lab1.todoApp
 
 import androidx.lifecycle.ViewModel
-import simon.lab1.todoApp.ui.components.NoteCard
+import androidx.compose.runtime.toMutableStateList
 import simon.lab1.todoApp.data.*
 
 class TodoViewModel: ViewModel() {
-    private val _todos: List<NoteCard> = { null } as List<NoteCard>
-    val todos: List<NoteCard> get() = _todos
+    private val _todos = getTodoCards().toMutableStateList()
+    val todos: List<TodoCard> get() = _todos
 
-    fun removeTodo(todo: NoteCard){
-        todos.remove(todo)
+
+    fun updateCheck(todo: TodoCard, checked: Boolean){
+        _todos.find { it.id == todo.id }?.let { todo ->
+            todo.checked = checked
+        }
+    }
+    fun removeTodo(todo: TodoCard){
+        _todos.remove(todo)
     }
 }
 
-private fun getNotes(){}
+private fun getTodoCards(): List<TodoCard> {
+    return List(30) { i -> TodoCard(i,"Task # $i") }
+}
