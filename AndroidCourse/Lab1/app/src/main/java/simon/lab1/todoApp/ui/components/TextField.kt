@@ -30,18 +30,19 @@ import simon.lab1.todoApp.data.TodoCard
 @Composable
 fun ContentTextField(
     content: String,
-    onTextChange: (String) -> Unit
+    isError: Boolean,
+    onTextChange: (String) -> Unit,
+    onIsError: (Boolean) -> Unit
 ){
-    var isError by rememberSaveable{mutableStateOf(false)}
 
     LaunchedEffect(content) {
-        isError = validateContent(content)
+        onIsError(validateContent(content))
     }
 
     TextField(
         value = content,
         onValueChange = {newText ->
-            isError = validateContent(newText)
+           // onIsError(validateContent(newText))
             onTextChange(newText)
         },
         label = { Text("Content") },// Add string resource
@@ -64,19 +65,21 @@ fun ContentTextField(
 @Composable
 fun TitleTextField(
     title: String,
-    onTextChange: (String) -> Unit
+    isError: Boolean,
+    onTextChange: (String) -> Unit,
+    onIsError: (Boolean) -> Unit
 ){
-    var isError by rememberSaveable { mutableStateOf(false) }
+
 
     LaunchedEffect(title) {
-        isError = validateTitle(title)
+        onIsError(validateContent(title))
     }
 
     TextField(
         value = title,
         onValueChange = { newText ->
+            //onIsError(validateTitle(newText))
             onTextChange(newText)
-            validateTitle(newText)
         },
         label = { Text("Title") }, // Add string resource
         isError = isError,
@@ -115,7 +118,9 @@ private const val contentCharMax = 200
 fun MyTitleFieldPreview(){
     TitleTextField(
         title = "HEj från preview",
-        onTextChange = {}
+        onTextChange = {},
+        isError = false,
+        onIsError = {}
     )
 }
 
@@ -124,6 +129,8 @@ fun MyTitleFieldPreview(){
 fun MyTextFieldPreview(){
     ContentTextField(
         content = "Example content from preview",
-        onTextChange = {}
+        onTextChange = {},
+        isError = false,
+        onIsError = {}
     )
 }

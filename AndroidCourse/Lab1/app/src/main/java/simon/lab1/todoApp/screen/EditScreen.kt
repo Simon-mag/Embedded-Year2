@@ -37,6 +37,8 @@ fun EditScreen(
 ){
     var title by rememberSaveable { mutableStateOf(todo.title) }
     var content by rememberSaveable { mutableStateOf(todo.content) }
+    var isTitleError by rememberSaveable{mutableStateOf(false)}
+    var isContentError by rememberSaveable{mutableStateOf(false)}
 
     Scaffold(
         modifier = modifier,
@@ -60,12 +62,16 @@ fun EditScreen(
             Spacer(Modifier.height(16.dp))
             TitleTextField(
                 title = title,
-                onTextChange = {title = it}
+                isError = isTitleError,
+                onTextChange = {title = it},
+                onIsError = {isTitleError = it}
             )
             Spacer(Modifier.height(16.dp))
             ContentTextField(
                 content = content,
-                onTextChange = {content = it}
+                isError = isContentError,
+                onTextChange = {content = it},
+                onIsError = {isContentError = it}
             )
         }
     }
