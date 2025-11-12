@@ -32,7 +32,7 @@ fun HomeScreen(
             )
             },
             bottomBar = { HomeBottomBar(
-                onNewTodoClick = {},
+                onNewTodoClick = {/*TODO*/},
             ) }
 
         ) { innerPadding ->
@@ -51,9 +51,7 @@ fun HomeScreen(
 @Preview(showBackground = true, showSystemUi = false)
 @Composable
 fun MyHomePagePreview(){
-    Lab1TodoAppTheme {
-        HomeScreen(
-            onViewClick = {}
-        )
-    }
+    HomeScreen(
+        onViewClick = {}
+    )
 }

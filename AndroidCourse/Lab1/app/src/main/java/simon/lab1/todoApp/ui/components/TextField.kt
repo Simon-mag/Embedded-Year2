@@ -3,7 +3,9 @@ package simon.lab1.todoApp.ui.components
 import android.R.attr.label
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.MaterialTheme
@@ -27,19 +29,20 @@ import simon.lab1.todoApp.data.TodoCard
 
 @Composable
 fun ContentTextField(
-    todo: TodoCard
+    content: String,
+    onTextChange: (String) -> Unit
 ){
-    var text by rememberSaveable{mutableStateOf(todo.content)}
     var isError by rememberSaveable{mutableStateOf(false)}
 
-    LaunchedEffect(text) {
-        isError = validateContent(text)
+    LaunchedEffect(content) {
+        isError = validateContent(content)
     }
 
     TextField(
-        value = text,
+        value = content,
         onValueChange = {newText ->
-            text = newText
+            isError = validateContent(newText)
+            onTextChange(newText)
         },
         label = { Text("Content") },// Add string resource
         isError = isError,
@@ -47,29 +50,33 @@ fun ContentTextField(
             Row {
                 if (isError) Text("Too many characters") // Add string resource
                 Spacer(Modifier.weight(1f))
-                Text("${text.length}/${contentCharMax}", color = MaterialTheme.colorScheme.background)
+                Text("${content.length}/${contentCharMax}", color = MaterialTheme.colorScheme.background)
             }
         },
-        modifier = Modifier.height(textFieldHeight)
+        modifier = Modifier
+            .height(textFieldHeight)
+            .fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp)
 
     )
 }
 
 @Composable
 fun TitleTextField(
-    todo: TodoCard
+    title: String,
+    onTextChange: (String) -> Unit
 ){
-    var text by rememberSaveable { mutableStateOf(todo.title) }
     var isError by rememberSaveable { mutableStateOf(false) }
 
-    LaunchedEffect(text) {
-        isError = validateTitle(text)
+    LaunchedEffect(title) {
+        isError = validateTitle(title)
     }
 
     TextField(
-        value = text,
+        value = title,
         onValueChange = { newText ->
-            text = newText
+            onTextChange(newText)
+            validateTitle(newText)
         },
         label = { Text("Title") }, // Add string resource
         isError = isError,
@@ -78,10 +85,13 @@ fun TitleTextField(
             Row {
                 if (isError) Text("Title must be $titleCharMin-$titleCharMax characters")
                 Spacer(Modifier.weight(1f))
-                Text("${text.length}/$titleCharMax", color = MaterialTheme.colorScheme.background)
+                Text("${title.length}/$titleCharMax", color = MaterialTheme.colorScheme.background)
             }
         },
-        modifier = Modifier.height(80.dp)
+        modifier = Modifier
+            .height(80.dp)
+            .padding(start = 16.dp, end = 16.dp)
+            .fillMaxWidth()
     )
 }
 
@@ -104,12 +114,8 @@ private const val contentCharMax = 200
 @Composable
 fun MyTitleFieldPreview(){
     TitleTextField(
-        TodoCard(
-            id = 3,
-            title = "Title",
-            content = "Hej testing from preview",
-            initialChecked = false
-        )
+        title = "HEj från preview",
+        onTextChange = {}
     )
 }
 
@@ -117,11 +123,7 @@ fun MyTitleFieldPreview(){
 @Composable
 fun MyTextFieldPreview(){
     ContentTextField(
-        TodoCard(
-            id = 4,
-            title = "Content",
-            content = "Hej testing content from preview",
-            initialChecked = false
-        )
+        content = "Example content from preview",
+        onTextChange = {}
     )
 }
