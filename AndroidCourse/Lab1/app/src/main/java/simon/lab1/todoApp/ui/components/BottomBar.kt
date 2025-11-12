@@ -2,11 +2,17 @@ package simon.lab1.todoApp.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -15,13 +21,81 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
+@Composable
+fun EditBottomBar(
+    modifier: Modifier = Modifier,
+    onSaveClick: () -> Unit,
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(80.dp)
+            .background(MaterialTheme.colorScheme.surfaceVariant),
+        contentAlignment = Alignment.CenterEnd
+    ) {
+        FloatingActionButton(
+            onClick = onSaveClick,
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+            elevation = FloatingActionButtonDefaults.bottomAppBarFabElevation(),
+            modifier = Modifier.padding(horizontal = 32.dp, vertical = 16.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Filled.Save,
+                contentDescription = "Save" // Add string resource
+            )
+        }
+    }
+}
 
 @Composable
-fun BottomBar(
+fun ViewBottomBar(
+    modifier: Modifier = Modifier,
+    onDeleteClick: () -> Unit,
+    onEditClick: () -> Unit
+){
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(80.dp)
+            .background(MaterialTheme.colorScheme.surfaceVariant),
+        contentAlignment = Alignment.Center
+    ) {
+        Row {
+            FloatingActionButton(
+                onClick = onDeleteClick,
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                elevation = FloatingActionButtonDefaults.bottomAppBarFabElevation(),
+                modifier = Modifier.padding(16.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Delete,
+                    contentDescription = "Delete" // ADd string resource
+                )
+            }
+            Spacer(modifier = modifier.padding(horizontal = 50.dp))
+
+            FloatingActionButton(
+                onClick = onEditClick,
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                elevation = FloatingActionButtonDefaults.bottomAppBarFabElevation(),
+                modifier = Modifier.padding(16.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.EditNote,
+                    contentDescription = "Edit" // add string Resource
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun HomeBottomBar(
     modifier: Modifier = Modifier,
     onNewTodoClick: () -> Unit,
-    icon: ImageVector,
-    contentDescription: String
 ) {
     Box(
         modifier = modifier
@@ -35,22 +109,37 @@ fun BottomBar(
             containerColor = MaterialTheme.colorScheme.primary,
             contentColor = MaterialTheme.colorScheme.onPrimary,
             elevation = FloatingActionButtonDefaults.bottomAppBarFabElevation(),
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(horizontal = 32.dp, vertical = 16.dp)
         ) {
             Icon(
-                imageVector = icon,
-                contentDescription = contentDescription
+                imageVector = Icons.Default.Add,
+                contentDescription = "Add" // Add string resource
             )
         }
     }
 }
 
+
 @Preview(showBackground = true)
 @Composable
-fun MyBottomBarPreview(){
-    BottomBar(
+fun MyHomeBottomBarPreview(){
+    HomeBottomBar(
         onNewTodoClick = {},
-        icon = Icons.Default.Add,
-        contentDescription = "Add"
+    )
+}
+@Preview(showBackground = true)
+@Composable
+fun MyViewBottomBarPreview(){
+    ViewBottomBar(
+        onEditClick = {},
+        onDeleteClick = {}
+    )
+}
+
+@Preview(showBackground = true)
+@Composable
+fun MyEditBottomBarPreview3(){
+    EditBottomBar(
+        onSaveClick = {},
     )
 }

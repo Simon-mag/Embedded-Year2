@@ -13,7 +13,7 @@ import simon.lab1.todoApp.theme.Lab1TodoAppTheme
 import androidx.lifecycle.viewmodel.compose.viewModel
 import simon.lab1.todoApp.TodoViewModel
 import simon.lab1.todoApp.data.TodoCard
-import simon.lab1.todoApp.ui.components.BottomBar
+import simon.lab1.todoApp.ui.components.HomeBottomBar
 import simon.lab1.todoApp.ui.components.TitleBar
 import simon.lab1.todoApp.ui.components.TodoCardList
 
@@ -31,10 +31,8 @@ fun HomeScreen(
                 title = "My Todo List" // Add String resource
             )
             },
-            bottomBar = { BottomBar(
+            bottomBar = { HomeBottomBar(
                 onNewTodoClick = {},
-                icon = Icons.Default.Add, // Add image vector resource
-                contentDescription = "Add" // Add String resource
             ) }
 
         ) { innerPadding ->

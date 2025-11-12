@@ -6,7 +6,8 @@ import androidx.compose.runtime.setValue
 
 class TodoCard(
     val id: Int,
-    val title: String,
+    var title: String,
+    var content: String,
     initialChecked: Boolean = false,
 ) {
     var checked by mutableStateOf(initialChecked)

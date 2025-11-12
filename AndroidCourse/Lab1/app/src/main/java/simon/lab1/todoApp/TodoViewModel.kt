@@ -14,11 +14,17 @@ class TodoViewModel: ViewModel() {
             todo.checked = checked
         }
     }
+    fun saveTodo(todo: TodoCard, title: String, content: String){
+        _todos.find { it.id == todo.id }?.let { todo ->
+            todo.title = title
+            todo.content = content
+        }
+    }
     fun removeTodo(todo: TodoCard){
         _todos.remove(todo)
     }
 }
 
 private fun getTodoCards(): List<TodoCard> {
-    return List(30) { i -> TodoCard(i,"Task # $i") }
+    return List(30) { i -> TodoCard(i,"Task # $i", content = "Testing Content") }
 }
