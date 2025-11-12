@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import simon.lab1.todoApp.screen.HomeScreen
 import simon.lab1.todoApp.theme.Lab1TodoAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,7 +20,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Lab1TodoAppTheme {
-
+                HomeScreen(
+                    onViewClick = {}
+                )
             }
         }
     }

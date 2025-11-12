@@ -10,10 +10,6 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -58,7 +54,7 @@ fun TodoCardItem(
     }
 }
 
-@Preview(device = "spec:parent=pixel_5,orientation=landscape", showBackground = true, showSystemUi = false,
+@Preview(device = "spec:parent=pixel_5", showBackground = true, showSystemUi = false,
 )
 @Composable
 fun TodoCardPreview(){

@@ -3,6 +3,7 @@ package simon.lab1.todoApp.ui.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.items
@@ -20,9 +21,9 @@ fun TodoCardList(
     todos: List<TodoCard>
 ){
     LazyColumn(
-        contentPadding = PaddingValues(horizontal = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp),
-        modifier = modifier.fillMaxWidth()
+        contentPadding = PaddingValues(vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = modifier
     ){
         items(
             items = todos,
@@ -33,7 +34,7 @@ fun TodoCardList(
                 checked = todo.checked,
                 onViewClick = { onViewClick(it) },
                 onCheckedTodo = { onCheckedTodo(todo, it) },
-                modifier = modifier
+                modifier = Modifier.fillMaxWidth()
             )
         }
     }
