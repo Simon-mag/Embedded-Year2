@@ -38,8 +38,8 @@ class TodoActivity : ComponentActivity() {
 fun MyTodoApp(){
     Lab1TodoAppTheme {
         val navController = rememberNavController()
-        val currentBackStack by navController.currentBackStackEntryAsState()
-        val currentDestination = currentBackStack?.destination
+        //val currentBackStack by navController.currentBackStackEntryAsState()
+        //val currentDestination = currentBackStack?.destination
         //val currentScreen =  todoScreens.find { it.route == currentDestination?.route } ?: Home
 
         Surface {
@@ -84,10 +84,9 @@ fun TodoNavHost(
             if(todo != null) {
                 EditScreen(
                     todo = todo,
-                    onSaveClick = {
-                        todoViewModel.saveTodo(todo,todo.title,todo.content)
+                    onSaveClick = {title, content ->
+                        todoViewModel.saveTodo(todo,title,content)
                         navController.navigateSingleTopTo(Home.route)                    },
-                    todoViewModel = todoViewModel
                 )
             }
         }

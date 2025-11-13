@@ -56,6 +56,7 @@ fun HomeScreen(
 fun MyHomePagePreview(){
     HomeScreen(
         onViewClick = {},
-        onNewTodoClick = {}
+        onNewTodoClick = {},
+        todoViewModel = viewModel()
     )
 }

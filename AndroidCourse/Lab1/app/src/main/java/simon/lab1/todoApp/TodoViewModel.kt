@@ -17,7 +17,7 @@ class TodoViewModel: ViewModel() {
             content = "",
             initialChecked = false
         )
-        //_todos.add(newTodo)
+        _todos.add(newTodo)
         return newTodo
     }
     fun updateCheck(todo: TodoCard, checked: Boolean){
