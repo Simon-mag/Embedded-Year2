@@ -11,6 +11,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import simon.lab1.todoApp.data.TodoCard
+import simon.lab1.todoApp.screen.EditScreen
 import simon.lab1.todoApp.screen.HomeScreen
 import simon.lab1.todoApp.theme.Lab1TodoAppTheme
 
@@ -20,8 +22,13 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Lab1TodoAppTheme {
-                HomeScreen(
-                    onViewClick = {}
+                EditScreen(
+                    todo = TodoCard(
+                        id = 4,
+                        title = "My todo task title",
+                        content = "Hej testing content from preview",
+                        initialChecked = false
+                    ),
                 )
             }
         }

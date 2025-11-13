@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import simon.lab1.todoApp.TodoViewModel
 import simon.lab1.todoApp.data.TodoCard
+import simon.lab1.todoApp.ui.alerts.InputErrorDialog
 import simon.lab1.todoApp.ui.components.ContentTextField
 import simon.lab1.todoApp.ui.components.EditBottomBar
 import simon.lab1.todoApp.ui.components.TitleBar
@@ -39,6 +40,7 @@ fun EditScreen(
     var content by rememberSaveable { mutableStateOf(todo.content) }
     var isTitleError by rememberSaveable{mutableStateOf(false)}
     var isContentError by rememberSaveable{mutableStateOf(false)}
+    var showErrorDialog by rememberSaveable{mutableStateOf(false)}
 
     Scaffold(
         modifier = modifier,
@@ -47,7 +49,10 @@ fun EditScreen(
         )},
         bottomBar = { EditBottomBar(
                 onSaveClick = {
-                    todoViewModel.saveTodo(todo,title,content)
+                    if(!isTitleError && !isContentError)
+                        todoViewModel.saveTodo(todo,title,content)
+                    else
+                        showErrorDialog = true
                 }
             )
         }
@@ -74,6 +79,8 @@ fun EditScreen(
                 onIsError = {isContentError = it}
             )
         }
+        if(showErrorDialog)
+            InputErrorDialog(onDismiss = {showErrorDialog = false})
     }
 }
 

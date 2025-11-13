@@ -34,15 +34,10 @@ fun ContentTextField(
     onTextChange: (String) -> Unit,
     onIsError: (Boolean) -> Unit
 ){
-
-    LaunchedEffect(content) {
-        onIsError(validateContent(content))
-    }
-
     TextField(
         value = content,
         onValueChange = {newText ->
-           // onIsError(validateContent(newText))
+            onIsError(validateContent(newText))
             onTextChange(newText)
         },
         label = { Text("Content") },// Add string resource
@@ -69,16 +64,10 @@ fun TitleTextField(
     onTextChange: (String) -> Unit,
     onIsError: (Boolean) -> Unit
 ){
-
-
-    LaunchedEffect(title) {
-        onIsError(validateContent(title))
-    }
-
     TextField(
         value = title,
         onValueChange = { newText ->
-            //onIsError(validateTitle(newText))
+            onIsError(validateTitle(newText))
             onTextChange(newText)
         },
         label = { Text("Title") }, // Add string resource
