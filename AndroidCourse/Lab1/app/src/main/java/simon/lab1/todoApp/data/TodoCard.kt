@@ -8,7 +8,7 @@ class TodoCard(
     val id: Int,
     var title: String,
     var content: String,
-    initialChecked: Boolean = false,
+    var initialChecked: Boolean = false,
 ) {
     var checked by mutableStateOf(initialChecked)
 }

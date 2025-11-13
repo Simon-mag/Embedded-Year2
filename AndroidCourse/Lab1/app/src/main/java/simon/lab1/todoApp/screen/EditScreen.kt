@@ -33,8 +33,9 @@ import simon.lab1.todoApp.ui.components.TitleTextField
 @Composable
 fun EditScreen(
     modifier: Modifier = Modifier,
+    onSaveClick: (TodoCard) -> Unit,
     todo: TodoCard,
-    todoViewModel: TodoViewModel = viewModel()
+    todoViewModel: TodoViewModel
 ){
     var title by rememberSaveable { mutableStateOf(todo.title) }
     var content by rememberSaveable { mutableStateOf(todo.content) }
@@ -49,11 +50,13 @@ fun EditScreen(
         )},
         bottomBar = { EditBottomBar(
                 onSaveClick = {
-                    if(!isTitleError && !isContentError)
+                    if(!isTitleError && !isContentError){
                         todoViewModel.saveTodo(todo,title,content)
-                    else
+                        onSaveClick(todo)
+                    }
+                    else {
                         showErrorDialog = true
-                    // Go back to ViewScreen for current todo
+                    }
                 }
             )
         }
@@ -99,5 +102,6 @@ fun MyEditScreenPreview(){
             content = "Hej testing content from preview",
             initialChecked = false
         ),
+        onSaveClick = {}
     )
 }

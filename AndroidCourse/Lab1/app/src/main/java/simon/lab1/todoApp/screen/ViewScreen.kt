@@ -25,7 +25,7 @@ import simon.lab1.todoApp.ui.components.ViewBottomBar
 fun ViewScreen(
     modifier: Modifier = Modifier,
     todo: TodoCard,
-    todoViewModel: TodoViewModel = viewModel()
+    todoViewModel: TodoViewModel
 ){
     var showDeleteDialog by rememberSaveable{mutableStateOf(false)}
 

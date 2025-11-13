@@ -22,7 +22,8 @@ import simon.lab1.todoApp.ui.components.TodoCardList
 fun HomeScreen(
     modifier: Modifier = Modifier,
     onViewClick: (TodoCard) -> Unit,
-    todoViewModel: TodoViewModel = viewModel()
+    onNewTodoClick: () -> Unit,
+    todoViewModel: TodoViewModel
 ) {
     Lab1TodoAppTheme {
         Scaffold(
@@ -32,7 +33,7 @@ fun HomeScreen(
             )
             },
             bottomBar = { HomeBottomBar(
-                onNewTodoClick = {/*TODO*/},
+                onNewTodoClick = onNewTodoClick,
             ) }
 
         ) { innerPadding ->
@@ -41,7 +42,9 @@ fun HomeScreen(
                 onCheckedTodo = {todo, checked ->
                     todoViewModel.updateCheck(todo,checked)
                 },
-                onViewClick = {todo -> onViewClick},
+                onViewClick = {todo ->
+                    onViewClick(todo)
+                },
                 modifier = modifier.padding(innerPadding)
             )
         }
@@ -52,6 +55,7 @@ fun HomeScreen(
 @Composable
 fun MyHomePagePreview(){
     HomeScreen(
-        onViewClick = {}
+        onViewClick = {},
+        onNewTodoClick = {}
     )
 }

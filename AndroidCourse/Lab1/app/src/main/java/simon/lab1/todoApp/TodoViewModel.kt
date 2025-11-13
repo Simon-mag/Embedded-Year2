@@ -9,6 +9,17 @@ class TodoViewModel: ViewModel() {
     val todos: List<TodoCard> get() = _todos
 
 
+    fun createEmptyTodo(): TodoCard {
+        val newId = (todos.maxOfOrNull { it.id } ?: 0) + 1
+        val newTodo = TodoCard(
+            id = newId,
+            title = "",
+            content = "",
+            initialChecked = false
+        )
+        //_todos.add(newTodo)
+        return newTodo
+    }
     fun updateCheck(todo: TodoCard, checked: Boolean){
         _todos.find { it.id == todo.id }?.let { todo ->
             todo.checked = checked
@@ -20,11 +31,14 @@ class TodoViewModel: ViewModel() {
             todo.content = content
         }
     }
+    fun getTodoById(id: Int): TodoCard? {
+        return _todos.find { it.id == id}
+    }
     fun removeTodo(todo: TodoCard){
         _todos.remove(todo)
     }
 }
 
 private fun getTodoCards(): List<TodoCard> {
-    return List(30) { i -> TodoCard(i,"Task # $i", content = "Testing Content") }
+    return List(0) { i -> TodoCard(i,"Task # $i", content = "Testing Content") }
 }
