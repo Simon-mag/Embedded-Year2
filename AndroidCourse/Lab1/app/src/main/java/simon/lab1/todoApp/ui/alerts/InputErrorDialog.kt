@@ -32,7 +32,8 @@ fun InputErrorDialog(
             onDismissRequest = {
                 openDialog.value = false
                 onDismiss()
-            }
+            },
+
         ) {
             Surface(
                 modifier = Modifier.wrapContentWidth().wrapContentHeight(),

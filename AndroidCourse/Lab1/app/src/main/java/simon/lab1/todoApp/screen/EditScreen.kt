@@ -53,6 +53,7 @@ fun EditScreen(
                         todoViewModel.saveTodo(todo,title,content)
                     else
                         showErrorDialog = true
+                    // Go back to ViewScreen for current todo
                 }
             )
         }
@@ -83,6 +84,10 @@ fun EditScreen(
             InputErrorDialog(onDismiss = {showErrorDialog = false})
     }
 }
+
+
+
+
 
 @Preview
 @Composable
