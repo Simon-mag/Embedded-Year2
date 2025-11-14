@@ -82,14 +82,13 @@ fun EditScreen(
 @Preview
 @Composable
 fun MyEditScreenPreview(){
-//    EditScreen(
-//        todo = TodoCard(
-//            id = 4,
-//            title = "My todo task title",
-//            content = "Hej testing content from preview",
-//            initialChecked = false
-//        ),
-//        onSaveClick = {},
-//        todoViewModel = viewModel()
-//    )
+    EditScreen(
+        todo = TodoCard(
+            id = 4,
+            title = "My todo task title",
+            content = "Hej testing content from preview",
+            initialChecked = false
+        ),
+        onSaveClick = {title, content ->},
+    )
 }

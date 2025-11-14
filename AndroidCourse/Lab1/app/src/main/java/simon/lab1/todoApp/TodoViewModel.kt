@@ -1,11 +1,11 @@
 package simon.lab1.todoApp
 
+import androidx.compose.runtime.mutableStateListOf
 import androidx.lifecycle.ViewModel
-import androidx.compose.runtime.toMutableStateList
 import simon.lab1.todoApp.data.*
 
 class TodoViewModel: ViewModel() {
-    private val _todos = getTodoCards().toMutableStateList()
+    private val _todos = mutableStateListOf<TodoCard>()
     val todos: List<TodoCard> get() = _todos
 
     fun createTodo(title: String, content: String): TodoCard {
@@ -27,14 +27,4 @@ class TodoViewModel: ViewModel() {
     }
     fun getTodoById(id: Int): TodoCard? { return _todos.find { it.id == id } }
     fun removeTodo(todo: TodoCard){ _todos.remove(todo) }
-}
-
-private fun getTodoCards(): List<TodoCard> {
-    return List(0) { i ->
-        TodoCard(
-            i,
-            "",
-            content = ""
-        )
-    }
 }

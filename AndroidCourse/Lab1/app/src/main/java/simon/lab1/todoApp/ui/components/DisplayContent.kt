@@ -33,6 +33,5 @@ fun DisplayContent(
 @Preview
 @Composable
 fun MyDisplayContentPreview(){
-    DisplayContent("Here is a string testing the surface card that going to dis all of the content inside of a todo item")
-
+    DisplayContent("Here is a string testing the surface card that going to display all of the content inside of a todo item")
 }

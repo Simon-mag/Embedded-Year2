@@ -15,4 +15,3 @@ object Edit : TodoDestination {
 object View : TodoDestination {
     override val route = "view"
 }
-

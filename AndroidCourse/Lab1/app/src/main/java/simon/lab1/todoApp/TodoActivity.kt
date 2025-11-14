@@ -116,7 +116,6 @@ fun TodoNavHost(
         }
     }
 }
-
 fun NavHostController.navigateToView(todoId: Int) {
     this.navigate("view/$todoId") {
         popUpTo(Home.route) { inclusive = false }
