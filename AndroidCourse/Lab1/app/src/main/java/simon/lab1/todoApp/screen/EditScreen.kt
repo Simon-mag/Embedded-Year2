@@ -31,7 +31,7 @@ fun EditScreen(
 
     var title by rememberSaveable { mutableStateOf(initialTitle) }
     var content by rememberSaveable { mutableStateOf(initialContent) }
-    var isTitleError by rememberSaveable{mutableStateOf(true)}
+    var isTitleError by rememberSaveable{mutableStateOf(false)}
     var isContentError by rememberSaveable{mutableStateOf(false)}
     var showErrorDialog by rememberSaveable{mutableStateOf(false)}
 
