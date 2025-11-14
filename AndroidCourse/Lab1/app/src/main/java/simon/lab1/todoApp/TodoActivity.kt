@@ -65,7 +65,6 @@ fun TodoNavHost(
                     navController.navigateToView(todo.id)
                 },
                 onNewTodoClick = {
-                    //val newTodo = todoViewModel.createEmptyTodo()
                     navController.navigate("edit/-1")
                 },
                 todoViewModel = todoViewModel
@@ -86,8 +85,7 @@ fun TodoNavHost(
                         if (title.isNotBlank()) {
                             todoViewModel.createTodo(title, content)
                         }
-                    }
-                     else {
+                    } else {
                         todoViewModel.saveTodo(todo, title, content)
                     }
                     navController.navigate(Home.route) {
@@ -118,7 +116,6 @@ fun TodoNavHost(
         }
     }
 }
-
 
 fun NavHostController.navigateToView(todoId: Int) {
     this.navigate("view/$todoId") {
