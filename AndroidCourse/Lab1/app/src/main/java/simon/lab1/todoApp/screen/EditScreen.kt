@@ -1,16 +1,9 @@
 package simon.lab1.todoApp.screen
 
-import androidx.compose.foundation.gestures.scrollable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -18,11 +11,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import simon.lab1.todoApp.TodoViewModel
 import simon.lab1.todoApp.data.TodoCard
 import simon.lab1.todoApp.ui.alerts.InputErrorDialog
 import simon.lab1.todoApp.ui.components.ContentTextField
@@ -38,7 +28,7 @@ fun EditScreen(
 ){
     var title by rememberSaveable { mutableStateOf(todo.title) }
     var content by rememberSaveable { mutableStateOf(todo.content) }
-    var isTitleError by rememberSaveable{mutableStateOf(false)}
+    var isTitleError by rememberSaveable{mutableStateOf(true)}
     var isContentError by rememberSaveable{mutableStateOf(false)}
     var showErrorDialog by rememberSaveable{mutableStateOf(false)}
 

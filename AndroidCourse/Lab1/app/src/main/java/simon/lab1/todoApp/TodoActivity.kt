@@ -36,9 +36,6 @@ class TodoActivity : ComponentActivity() {
 fun MyTodoApp(){
     Lab1TodoAppTheme {
         val navController = rememberNavController()
-        //val currentBackStack by navController.currentBackStackEntryAsState()
-        //val currentDestination = currentBackStack?.destination
-        //val currentScreen =  todoScreens.find { it.route == currentDestination?.route } ?: Home
 
         Surface {
             TodoNavHost(

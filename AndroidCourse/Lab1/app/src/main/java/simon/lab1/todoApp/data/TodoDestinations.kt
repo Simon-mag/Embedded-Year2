@@ -10,14 +10,9 @@ object Home : TodoDestination {
 
 object Edit : TodoDestination {
     override val route = "edit"
-    const val routeWithArgs = "edit/{todoId}"
-    const val todoIdArg = "todoId"
 }
 
 object View : TodoDestination {
     override val route = "view"
-    const val routeWithArgs = "view/{todoId}"
-    const val todoIdArg = "todoId"
 }
 
-val todoScreens = listOf(Home, Edit, View)

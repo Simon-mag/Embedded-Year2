@@ -8,7 +8,6 @@ class TodoViewModel: ViewModel() {
     private val _todos = getTodoCards().toMutableStateList()
     val todos: List<TodoCard> get() = _todos
 
-
     fun createEmptyTodo(): TodoCard {
         val newId = (_todos.maxOfOrNull { it.id } ?: 0) + 1
         val newTodo = TodoCard(
