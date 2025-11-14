@@ -1,5 +1,5 @@
-<resources>
-    <string name="app_name">Lab1-TodoApp</string>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name" tools:ignore="Typos">Lab1-TodoApp</string>
     <string name="save">Save</string>
     <string name="delete_question">Are yoy sure you want to delete?</string>
     <string name="content">Content</string>
