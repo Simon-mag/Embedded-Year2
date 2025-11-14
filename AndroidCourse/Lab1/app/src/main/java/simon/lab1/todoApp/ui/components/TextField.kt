@@ -19,11 +19,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.maxTextLength
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import simon.lab1.todoApp.R
 import simon.lab1.todoApp.data.TodoCard
 
 
@@ -40,11 +42,11 @@ fun ContentTextField(
             onIsError(validateContent(newText))
             onTextChange(newText)
         },
-        label = { Text("Content") },// Add string resource
+        label = { Text(stringResource(R.string.content)) },
         isError = isError,
         supportingText = {
             Row {
-                if (isError) Text("Too many characters") // Add string resource
+                if (isError) Text(stringResource(R.string.to_many_ch))
                 Spacer(Modifier.weight(1f))
                 Text("${content.length}/${contentCharMax}", color = MaterialTheme.colorScheme.background)
             }
@@ -70,9 +72,10 @@ fun TitleTextField(
             onIsError(validateTitle(newText))
             onTextChange(newText)
         },
-        label = { Text("Title") }, // Add string resource
+        label = { Text(stringResource(R.string.title)) },
         isError = isError,
         singleLine = true,
+
         supportingText = {
             Row {
                 if (isError) Text("Title must be $titleCharMin-$titleCharMax characters")

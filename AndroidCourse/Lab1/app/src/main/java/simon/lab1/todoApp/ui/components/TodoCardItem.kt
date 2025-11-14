@@ -24,17 +24,17 @@ fun TodoCardItem(
     title: String,
     checked: Boolean,
     onCheckedTodo: (Boolean) -> Unit,
-    onViewClick: (TodoCard) -> Unit,
+    onViewClick: () -> Unit,
     modifier: Modifier = Modifier,
 ){
     Card(
         colors = CardDefaults.cardColors(
             MaterialTheme.colorScheme.onPrimary
         ),
-        modifier = modifier.clickable { onViewClick }
+        modifier = modifier.clickable { onViewClick() }
     ) {
         Row(
-            modifier = modifier.height(64.dp),
+            modifier = Modifier,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -60,7 +60,7 @@ fun TodoCardItem(
 fun TodoCardPreview(){
     Lab1TodoAppTheme {
         TodoCardItem(
-            title = "Title of todo task",
+            title = "Title of todo task but we maximize the input",
             checked = true,
             onCheckedTodo = {},
             onViewClick = {},

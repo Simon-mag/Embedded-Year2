@@ -18,7 +18,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import simon.lab1.todoApp.R
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -42,7 +44,7 @@ fun InputErrorDialog(
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
-                        text = "Invalid inputs, Can not save!" // add string resource
+                        text = stringResource(R.string.cant_save)
                     )
                     Spacer(modifier = Modifier.height(24.dp))
                     TextButton(
@@ -52,7 +54,7 @@ fun InputErrorDialog(
                         },
                         modifier = Modifier.align(Alignment.End)
                     ) {
-                        Text("Confirm") // Add string resource
+                        Text(stringResource(R.string.confirm))
                     }
                 }
             }

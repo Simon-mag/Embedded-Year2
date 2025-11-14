@@ -18,8 +18,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import simon.lab1.todoApp.R
+
 
 @Composable
 fun EditBottomBar(
@@ -42,7 +45,7 @@ fun EditBottomBar(
         ) {
             Icon(
                 imageVector = Icons.Filled.Save,
-                contentDescription = "Save" // Add string resource
+                contentDescription = stringResource(R.string.save)
             )
         }
     }
@@ -71,7 +74,7 @@ fun ViewBottomBar(
             ) {
                 Icon(
                     imageVector = Icons.Filled.Delete,
-                    contentDescription = "Delete" // ADd string resource
+                    contentDescription = stringResource(R.string.delete)
                 )
             }
             Spacer(modifier = modifier.padding(horizontal = 50.dp))
@@ -85,7 +88,7 @@ fun ViewBottomBar(
             ) {
                 Icon(
                     imageVector = Icons.Filled.EditNote,
-                    contentDescription = "Edit" // add string Resource
+                    contentDescription = stringResource(R.string.edit)
                 )
             }
         }
@@ -113,7 +116,7 @@ fun HomeBottomBar(
         ) {
             Icon(
                 imageVector = Icons.Default.Add,
-                contentDescription = "Add" // Add string resource
+                contentDescription = stringResource(R.string.add)
             )
         }
     }

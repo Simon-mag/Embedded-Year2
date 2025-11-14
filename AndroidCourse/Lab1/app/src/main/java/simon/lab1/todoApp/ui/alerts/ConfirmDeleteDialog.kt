@@ -19,7 +19,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import simon.lab1.todoApp.R
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -37,7 +40,7 @@ fun ConfirmDeleteDialog(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = "Are you sure you want to delete?" // add string resource
+                    text = stringResource(R.string.delete_question)
                 )
                 Spacer(modifier = Modifier.height(24.dp))
                 Row(
@@ -45,13 +48,13 @@ fun ConfirmDeleteDialog(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     TextButton(onClick = onDismiss) {
-                        Text("Cancel") // Add string resource
+                        Text(stringResource(R.string.cancel))
                     }
                     TextButton(onClick = {
                         onConfirm()
                         onDismiss()
                     }){
-                        Text("Delete") // add String Resource
+                        Text(stringResource(R.string.delete))
                     }
                 }
             }

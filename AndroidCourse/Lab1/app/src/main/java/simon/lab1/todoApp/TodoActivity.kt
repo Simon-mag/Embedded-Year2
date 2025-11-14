@@ -86,7 +86,8 @@ fun TodoNavHost(
                     todo = todo,
                     onSaveClick = {title, content ->
                         todoViewModel.saveTodo(todo,title,content)
-                        navController.navigateSingleTopTo(Home.route)                    },
+                        navController.navigateToView(todoId)
+                    }
                 )
             }
         }
@@ -95,28 +96,31 @@ fun TodoNavHost(
             val todoId = backStackEntry.arguments?.getString("todoId")?.toIntOrNull()
             val todo = todoId?.let { todoViewModel.getTodoById(it) }
 
-            if(todo != null)
+            if(todo != null) {
                 ViewScreen(
                     todo = todo,
-                    todoViewModel = todoViewModel
+                    todoViewModel = todoViewModel,
+                    onConfirmClick = {
+                        navController.navigate(Home.route) {
+                            popUpTo(Home.route) { inclusive = false }
+                            launchSingleTop = true
+                        }
+                    },
+                    onEditClick = {navController.navigateToEdit(todoId)}
                 )
+            }
         }
     }
 }
 
 
-fun NavHostController.navigateSingleTopTo(route: String) =
-    this.navigate(route) {
-        popUpTo(
-            this@navigateSingleTopTo.graph.findStartDestination().id
-        ) { saveState = true }
-            restoreState = true
-            launchSingleTop = true
+fun NavHostController.navigateToView(todoId: Int) {
+    this.navigate("view/$todoId") {
+        popUpTo(Home.route) { inclusive = false }
+        launchSingleTop = true
     }
-
-fun NavHostController.navigateToView(todoId: Int){
-    this.navigate("view/$todoId")
 }
-fun NavHostController.navigateToEdit(todoId: Int){
-    this.navigate("edit/$todoId")
+
+fun NavHostController.navigateToEdit(todoId: Int) {
+    this.navigate("edit/$todoId") { launchSingleTop = true }
 }

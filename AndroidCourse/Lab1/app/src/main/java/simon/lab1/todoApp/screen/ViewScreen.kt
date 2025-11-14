@@ -25,6 +25,8 @@ import simon.lab1.todoApp.ui.components.ViewBottomBar
 fun ViewScreen(
     modifier: Modifier = Modifier,
     todo: TodoCard,
+    onConfirmClick: () -> Unit,
+    onEditClick: () -> Unit,
     todoViewModel: TodoViewModel
 ){
     var showDeleteDialog by rememberSaveable{mutableStateOf(false)}
@@ -36,7 +38,7 @@ fun ViewScreen(
                 showDeleteDialog = true
             },
             onEditClick = {
-                //Change to viewScreen with the todoCard//
+                onEditClick()
             }
         ) }
     ) { innerPadding ->
@@ -47,6 +49,7 @@ fun ViewScreen(
             ConfirmDeleteDialog(
                 onConfirm = {
                     todoViewModel.removeTodo(todo)
+                    onConfirmClick()
                 },
                 onDismiss = {
                     showDeleteDialog = false
@@ -67,6 +70,8 @@ fun MyViewScreenPreview(){
             content = "Hej testing content contentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontentcontent from preview",
             initialChecked = false
         ),
-        todoViewModel = viewModel()
+        todoViewModel = viewModel(),
+        onConfirmClick = {},
+        onEditClick = {}
     )
 }

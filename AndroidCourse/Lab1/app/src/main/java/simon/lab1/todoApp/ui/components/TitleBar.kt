@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
@@ -28,7 +29,8 @@ fun TitleBar(
         modifier = Modifier
             .height(TitleBarHeight)
             .padding(16.dp)
-            .fillMaxWidth()
+            .fillMaxWidth(),
+        //color = MaterialTheme.colorScheme.background
     ) {
         Row(
             horizontalArrangement = Arrangement.Center,
@@ -36,14 +38,16 @@ fun TitleBar(
         ) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold )
+                style = MaterialTheme.typography.displaySmall
+                .copy(fontWeight = FontWeight.ExtraBold),
+                fontFamily = FontFamily.Serif
             )
         }
     }
 }
 
 
-private val TitleBarHeight = 64.dp
+private val TitleBarHeight = 86.dp
 
 @Preview
 @Composable

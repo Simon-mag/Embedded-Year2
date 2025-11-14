@@ -10,7 +10,7 @@ class TodoViewModel: ViewModel() {
 
 
     fun createEmptyTodo(): TodoCard {
-        val newId = (todos.maxOfOrNull { it.id } ?: 0) + 1
+        val newId = (_todos.maxOfOrNull { it.id } ?: 0) + 1
         val newTodo = TodoCard(
             id = newId,
             title = "",
@@ -32,7 +32,7 @@ class TodoViewModel: ViewModel() {
         }
     }
     fun getTodoById(id: Int): TodoCard? {
-        return _todos.find { it.id == id}
+        return _todos.find { it.id == id }
     }
     fun removeTodo(todo: TodoCard){
         _todos.remove(todo)
@@ -40,5 +40,11 @@ class TodoViewModel: ViewModel() {
 }
 
 private fun getTodoCards(): List<TodoCard> {
-    return List(0) { i -> TodoCard(i,"Task # $i", content = "Testing Content") }
+    return List(0) { i ->
+        TodoCard(
+            i,
+            "",
+            content = ""
+        )
+    }
 }

@@ -32,7 +32,7 @@ fun TodoCardList(
             TodoCardItem(
                 title = todo.title,
                 checked = todo.checked,
-                onViewClick = { onViewClick(it) },
+                onViewClick = { onViewClick(todo) },
                 onCheckedTodo = { onCheckedTodo(todo, it) },
                 modifier = Modifier.fillMaxWidth()
             )
