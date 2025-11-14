@@ -65,8 +65,8 @@ fun TodoNavHost(
                     navController.navigateToView(todo.id)
                 },
                 onNewTodoClick = {
-                    val newTodo = todoViewModel.createEmptyTodo()
-                    navController.navigateToEdit(newTodo.id)
+                    //val newTodo = todoViewModel.createEmptyTodo()
+                    navController.navigate("edit/-1")
                 },
                 todoViewModel = todoViewModel
             )
@@ -74,17 +74,28 @@ fun TodoNavHost(
 
         composable(route = "${Edit.route}/{todoId}") { backStackEntry ->
             val todoId = backStackEntry.arguments?.getString("todoId")?.toIntOrNull()
-            val todo = todoId?.let { todoViewModel.getTodoById(it) }
-
-            if(todo != null) {
-                EditScreen(
-                    todo = todo,
-                    onSaveClick = {title, content ->
-                        todoViewModel.saveTodo(todo,title,content)
-                        navController.navigateToView(todoId)
-                    }
-                )
+            val todo = if (todoId == -1) {
+                null
+            } else {
+                todoViewModel.getTodoById(todoId!!)
             }
+            EditScreen(
+                todo = todo,
+                onSaveClick = { title, content ->
+                    if (todo == null) {
+                        if (title.isNotBlank()) {
+                            todoViewModel.createTodo(title, content)
+                        }
+                    }
+                     else {
+                        todoViewModel.saveTodo(todo, title, content)
+                    }
+                    navController.navigate(Home.route) {
+                        popUpTo(Home.route) { inclusive = false }
+                        launchSingleTop = true
+                    }
+                }
+            )
         }
 
         composable(route = "${View.route}/{todoId}") { backStackEntry ->

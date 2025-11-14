@@ -19,10 +19,9 @@ fun TitleBar(
 ){
     Surface(
         modifier = Modifier
-            .height(TitleBarHeight)
+            .heightIn(TitleBarHeight)
             .padding(16.dp)
             .fillMaxWidth(),
-        //color = MaterialTheme.colorScheme.background
     ) {
         Row(
             horizontalArrangement = Arrangement.Center,
@@ -44,5 +43,5 @@ private val TitleBarHeight = 86.dp
 @Preview
 @Composable
 fun MyTitlebarPreview(){
-    TitleBar("My todo List")
+    TitleBar("My todo List but its filled to second row or more ")
 }

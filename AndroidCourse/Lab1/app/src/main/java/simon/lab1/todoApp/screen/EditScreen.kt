@@ -23,11 +23,14 @@ import simon.lab1.todoApp.ui.components.TitleTextField
 @Composable
 fun EditScreen(
     modifier: Modifier = Modifier,
-    onSaveClick: (String,String) -> Unit,
-    todo: TodoCard,
+    onSaveClick: (String, String) -> Unit,
+    todo: TodoCard?,
 ){
-    var title by rememberSaveable { mutableStateOf(todo.title) }
-    var content by rememberSaveable { mutableStateOf(todo.content) }
+    val initialTitle = todo?.title ?: ""
+    val initialContent = todo?.content ?: ""
+
+    var title by rememberSaveable { mutableStateOf(initialTitle) }
+    var content by rememberSaveable { mutableStateOf(initialContent) }
     var isTitleError by rememberSaveable{mutableStateOf(true)}
     var isContentError by rememberSaveable{mutableStateOf(false)}
     var showErrorDialog by rememberSaveable{mutableStateOf(false)}
@@ -43,7 +46,8 @@ fun EditScreen(
                         showErrorDialog = true
                     else
                         onSaveClick(title,content)
-                }
+                },
+                modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars)
             )
         }
     ) { innerPadding ->
@@ -73,9 +77,6 @@ fun EditScreen(
             InputErrorDialog(onDismiss = {showErrorDialog = false})
     }
 }
-
-
-
 
 
 @Preview

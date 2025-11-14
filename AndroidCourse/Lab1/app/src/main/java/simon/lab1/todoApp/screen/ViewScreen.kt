@@ -1,6 +1,9 @@
 package simon.lab1.todoApp.screen
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -37,7 +40,8 @@ fun ViewScreen(
             },
             onEditClick = {
                 onEditClick()
-            }
+            },
+            modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars)
         ) }
     ) { innerPadding ->
         Surface(modifier = modifier.padding(innerPadding)){
