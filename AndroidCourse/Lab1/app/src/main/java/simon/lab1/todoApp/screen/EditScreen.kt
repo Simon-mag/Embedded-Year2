@@ -44,7 +44,7 @@ fun EditScreen(
         )},
         bottomBar = { EditBottomBar(
                 onSaveClick = {
-                    if(isTitleError || isContentError)
+                    if(isTitleError || isContentError || title.isEmpty())
                         showErrorDialog = true
                     else
                         onSaveClick(title,content)
