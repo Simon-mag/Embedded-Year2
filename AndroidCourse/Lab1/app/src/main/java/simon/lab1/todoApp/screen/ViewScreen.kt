@@ -30,7 +30,7 @@ fun ViewScreen(
     onEditClick: () -> Unit,
     todoViewModel: TodoViewModel
 ){
-    var showDeleteDialog by rememberSaveable{mutableStateOf(false)}
+    var showDeleteDialog by rememberSaveable {mutableStateOf(false)}
 
     Scaffold(
         topBar = { TitleBar(todo.title) },

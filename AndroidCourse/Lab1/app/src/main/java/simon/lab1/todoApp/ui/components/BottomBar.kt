@@ -28,7 +28,7 @@ fun EditBottomBar(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(80.dp)
+            .height(bottomBarHeight)
             .background(MaterialTheme.colorScheme.surfaceVariant),
         contentAlignment = Alignment.CenterEnd
     ) {
@@ -56,7 +56,7 @@ fun ViewBottomBar(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(80.dp)
+            .height(bottomBarHeight)
             .background(MaterialTheme.colorScheme.surfaceVariant),
         contentAlignment = Alignment.Center
     ) {
@@ -99,7 +99,7 @@ fun HomeBottomBar(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(80.dp)
+            .height(bottomBarHeight)
             .background(MaterialTheme.colorScheme.surfaceVariant),
         contentAlignment = Alignment.CenterEnd
     ) {
@@ -117,6 +117,8 @@ fun HomeBottomBar(
         }
     }
 }
+private val bottomBarHeight = 80.dp
+
 
 
 @Preview(showBackground = true)

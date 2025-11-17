@@ -10,17 +10,17 @@ class TodoViewModel: ViewModel() {
 
     fun createTodo(title: String, content: String): TodoCard {
         val newId = (_todos.maxOfOrNull { it.id } ?: 0) + 1
-        val newTodo = TodoCard(newId, title,content)
+        val newTodo = TodoCard(newId, title, content)
         _todos.add(newTodo)
         return newTodo
     }
     fun updateCheck(todo: TodoCard, checked: Boolean){
-        _todos.find { it.id == todo.id }?.let { todo ->
+        getTodoById(todo.id)?.let { todo ->
             todo.checked = checked
         }
     }
     fun saveTodo(todo: TodoCard, title: String, content: String){
-        _todos.find { it.id == todo.id }?.let { todo ->
+        getTodoById(todo.id)?.let { todo ->
             todo.title = title
             todo.content = content
         }

@@ -11,8 +11,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import simon.lab1.todoApp.R
 import simon.lab1.todoApp.data.TodoCard
 import simon.lab1.todoApp.ui.alerts.InputErrorDialog
 import simon.lab1.todoApp.ui.components.ContentTextField
@@ -38,7 +40,7 @@ fun EditScreen(
     Scaffold(
         modifier = modifier,
         topBar = { TitleBar(
-            title = "Edit Todo Task"
+            title = stringResource(R.string.edit_task)
         )},
         bottomBar = { EditBottomBar(
                 onSaveClick = {
@@ -53,8 +55,8 @@ fun EditScreen(
     ) { innerPadding ->
         Column(
             modifier = Modifier
-                .verticalScroll(rememberScrollState())
                 .padding(innerPadding)
+                .verticalScroll(rememberScrollState())
                 .fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {

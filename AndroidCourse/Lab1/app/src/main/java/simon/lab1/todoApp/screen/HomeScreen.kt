@@ -29,14 +29,12 @@ fun HomeScreen(
 ) {
     Lab1TodoAppTheme {
         Scaffold(
-            modifier = modifier.padding(bottom = 0.dp),
             topBar = { TitleBar(
                 title = stringResource(R.string.app_title)
-            )
-            },
+            ) },
             bottomBar = { HomeBottomBar(
                 onNewTodoClick = onNewTodoClick,
-                modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars)
+                modifier = modifier.windowInsetsPadding(WindowInsets.navigationBars)
             ) }
         ) { innerPadding ->
             TodoCardList(
