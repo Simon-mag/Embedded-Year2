@@ -4,11 +4,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -40,7 +38,6 @@ fun MyTodoApp(){
         Surface {
             TodoNavHost(
                 navController = navController,
-                modifier = Modifier.padding(16.dp)
             )
         }
     }
@@ -59,6 +56,7 @@ fun TodoNavHost(
         startDestination = Home.route,
         modifier = modifier
     ){
+        /* Home Screen */
         composable(route = Home.route) {
             HomeScreen(
                 onViewClick = { todo ->
@@ -70,7 +68,7 @@ fun TodoNavHost(
                 todoViewModel = todoViewModel
             )
         }
-
+        /* Edit Screen */
         composable(route = "${Edit.route}/{todoId}") { backStackEntry ->
             val todoId = backStackEntry.arguments?.getString("todoId")?.toIntOrNull()
             val todo = if (todoId == -1) {
@@ -96,6 +94,7 @@ fun TodoNavHost(
             )
         }
 
+        /* View Screen */
         composable(route = "${View.route}/{todoId}") { backStackEntry ->
             val todoId = backStackEntry.arguments?.getString("todoId")?.toIntOrNull()
             val todo = todoId?.let { todoViewModel.getTodoById(it) }
@@ -116,6 +115,7 @@ fun TodoNavHost(
         }
     }
 }
+
 fun NavHostController.navigateToView(todoId: Int) {
     this.navigate("view/$todoId") {
         popUpTo(Home.route) { inclusive = false }
