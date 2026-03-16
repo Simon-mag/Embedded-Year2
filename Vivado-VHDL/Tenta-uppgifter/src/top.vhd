@@ -29,7 +29,7 @@ signal c_r      : std_logic;
 
 signal a_greater_than_b : std_logic;
 signal ab_choice        : std_logic;
---signal output_q_reg0    : std_logic;
+--signal output_q_reg0    : std_logic; 
 
 signal count_unsigned   : unsigned(3 downto 0);
 begin
