@@ -70,3 +70,19 @@ Thumbs.db
 *.bak
 *.orig
 
+# Vivado generated
+*.Xil/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+/vivado/
+webtalk.log
+*.jou
+*.log
+dfx_runtime.txt
+
+# OS junk
+.DS_Store
+Thumbs.db
