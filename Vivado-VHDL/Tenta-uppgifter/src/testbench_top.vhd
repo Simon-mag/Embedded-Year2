@@ -79,7 +79,7 @@ architecture bhv of testbench_top is
 
    -- signals for receive timeout process
    signal test_timeout_en              : std_logic;
-   signal test_timeout_count           : integer range (0 to c_test_timeout_cycles);
+   signal test_timeout_count           : integer range 0 to c_test_timeout_cycles;
    signal test_timeout                 : std_logic;
    signal test_timeout_silent          : std_logic;
 
@@ -109,7 +109,7 @@ architecture bhv of testbench_top is
    begin
       write(v_line,v_input_str);
       writeline(OUTPUT, v_line);
-   end function pr_write;
+   end procedure pr_write;
 
 begin -- architecture
 
@@ -167,8 +167,9 @@ begin -- architecture
       end function fn_rand_int;
       variable v_random_int : integer;
 
+
    begin
-      if rising_edge(clk)
+      if rising_edge(clk) then
 
          busy_r               <= busy;
          check_busy_timing    <= '0';
@@ -308,7 +309,7 @@ begin -- architecture
 
    -- Main test process
    p_main_test : process
-      variable v_init_wait_ns    ; integer := 200;
+      variable v_init_wait_ns    : integer := 200;
    begin
       -- Set startup values
       kill_clock              <= '0';

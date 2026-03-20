@@ -23,7 +23,7 @@ entity synth_question is
 end entity synth_question;
 
 
-architecture rtl of synth_question
+architecture rtl of synth_question is
 
 signal in_a_r              : std_logic;
 signal in_a_2r             : std_logic;
