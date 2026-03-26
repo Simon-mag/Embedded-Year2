@@ -1,0 +1,85 @@
+\documentclass[12pt,a4paper]{article}
+
+% Språk och teckenkodning
+\usepackage[swedish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Marginaler och layout
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{setspace}
+\onehalfspacing % Valfritt, men vanligt för akademiska texter
+
+% Paket för referenser (APA7)
+\usepackage[style=apa, backend=biber]{biblatex}
+\addbibresource{referenser.bib} % Här lägger du din .bib-fil
+
+
+
+\begin{document}
+
+% --- Front page ---
+\begin{flushleft}
+    \textbf{\Large Examinationsuppgift 1 – 1,5 hp} \\
+    \textbf{\Large Gruppdynamik 3 hp}
+\end{flushleft}
+
+\begin{center}
+    \rule{\linewidth}{0.4pt}
+\end{center}
+
+\vspace{4cm}
+
+\begin{flushleft}
+    \textbf{\Large Analys av grupprocesser och ledarskap på \\ Sigma technology}
+\end{flushleft}
+
+\vfill
+
+\begin{flushleft}
+    2026-03-26 \\
+    Simon Magnusson \\
+    \textbf{Examinator:} Rainer Winkler 
+\end{flushleft}
+\vspace{1cm}
+
+\newpage
+% --- End Front page ---
+
+
+
+% --- AVSNITT 1 ---
+\section{Inledning} 
+
+% --- AVSNITT 2 ---
+\section{Teorier och modeller (Omfattning: 3/4 – 1 sida)}
+
+% --- AVSNITT 3 ---
+\section{Resultat och analys (Omfattning: 2 – 3 sidor)}
+
+
+\subsection{Tydliga drag i mina anteckningar}
+
+\subsection{Gruppers arbetssätt} 
+
+\subsection{Ledarskap och kommunikation} 
+
+\subsection{Min roll under övningar och möten} 
+
+
+
+% --- AVSNITT 4 ---
+\section{Diskussion och slutsatser (Omfattning: 1/2 – 3/4 sida)} 
+
+
+\newpage
+
+% --- REFERENSLISTA ---
+\printbibliography[title={Referenser}] 
+
+% Exempel på hur källorna ska se ut i din .bib-fil enligt mallen:
+% Winkler, Rainer (2025) Johari fönster, opublicerat
+% Lundin, J. & Lallo, R. (2020) Att leda grupper. Studentlitteratur 
+
+\end{document}
