@@ -1,6 +1,0 @@
-<resources>
-    <string name="app_name">CodeLabs</string>
-    <string name="placeholder_search">Search…</string>
-    <string name="show_more">Show more</string>
-    <string name="show_less">Show less</string>
-</resources>
