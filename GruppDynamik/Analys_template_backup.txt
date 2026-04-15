@@ -51,7 +51,11 @@
 
 % --- AVSNITT 1 ---
 \section{Inledning} 
+De flesta arbetsplatser har någon eller några former av arbetsgrupper och arbetsteams. Sigma technology är inget undantag där de arbetar flitigt tillsammans för att uppnå deras och kundernas mål. Denna process hur de arbetar internt mellan varandra ska undersökas i syfte för att förstå hur grupparbeten fungerar i praktiken och hur effektiva de blir om de funkar bra. Analysen kommer täcka arbetet mellan oss praktikanter och de mer erfarna anställda som arbetat med dem. \\ 
+De hade skapat en start till ett program som skulle användas internt för hantering av signalen där praktikanterna fick möjligheten att fixa och förbättra den för smidigare användning. Arbetet utfördes mycket enskilt för praktikanterna med vägledning av de anställa genom rullande feedback och eventuella möten i respektive arbetsgrupper.\\
+Materialet som användes kommer majoriteten ifrån observerade upplevelser under praktiken på företaget men även en del från andra tidigare erfarenheter och nyinlärda teorier. 
 
+\newpage
 % --- AVSNITT 2 ---
 \section{Teorier och modeller (Omfattning: 3/4 – 1 sida)}
 
