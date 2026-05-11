@@ -4,17 +4,20 @@
 \usepackage[swedish]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{csquotes}
 
 % Marginaler och layout
 \usepackage{geometry}
 \geometry{margin=2.5cm}
 \usepackage{setspace}
-\onehalfspacing % Valfritt, men vanligt för akademiska texter
+\onehalfspacing 
+\setlength{\parindent}{0pt}
+\setlength{\parindent}{0pt}
+\usepackage[parfill]{parskip}
 
 % Paket för referenser (APA7)
-\usepackage[style=apa, backend=biber]{biblatex}
-\addbibresource{referenser.bib} % Här lägger du din .bib-fil
-
+\usepackage[style=apa, backend=biber, language=swedish]{biblatex}
+\addbibresource{referenser.bib}
 
 
 \begin{document}
@@ -32,7 +35,9 @@
 \vspace{4cm}
 
 \begin{flushleft}
-    \textbf{\Large Analys av grupprocesser och ledarskap på \\ Sigma technology}
+    \textbf{\huge Analys av grupprocesser och ledarskap}
+    
+    \textbf{\huge på Sigma technology}
 \end{flushleft}
 
 \vfill
@@ -48,42 +53,85 @@
 % --- End Front page ---
 
 
-
 % --- AVSNITT 1 ---
 \section{Inledning} 
-De flesta arbetsplatser har någon eller några former av arbetsgrupper och arbetsteams. Sigma technology är inget undantag där de arbetar flitigt tillsammans för att uppnå deras och kundernas mål. Denna process hur de arbetar internt mellan varandra ska undersökas i syfte för att förstå hur grupparbeten fungerar i praktiken och hur effektiva de blir om de funkar bra. Analysen kommer täcka arbetet mellan oss praktikanter och de mer erfarna anställda som arbetat med dem. \\ 
-De hade skapat en start till ett program som skulle användas internt för hantering av signalen där praktikanterna fick möjligheten att fixa och förbättra den för smidigare användning. Arbetet utfördes mycket enskilt för praktikanterna med vägledning av de anställa genom rullande feedback och eventuella möten i respektive arbetsgrupper.\\
-Materialet som användes kommer majoriteten ifrån observerade upplevelser under praktiken på företaget men även en del från andra tidigare erfarenheter och nyinlärda teorier. 
+De flesta arbetsplatser bygger på någon form av teamarbete. Sigma technology är inget undantag och för att uppnå deras mål krävs ett starkt samarbete mellan medarbetarna. Denna process i hur de arbetar internt mellan varandra ska undersökas med syftet att förstå hur grupparbeten fungerar i praktiken samt hur ett effektivt och välfungerande team påverkar arbetets effektivitet. Analysen kommer behandla arbetsprocessen mellan praktikanter men även mellan dem och mer erfarna anställda vi varit i kontakt med under min tid på företaget. 
 
-\newpage
+Jag arbetade i ett team på två personer, där vi fick vägledning genom uppgifterna av de anställa genom rullande feedback och möten men även viss samarbete med andra studentgrupper. 
+Materialet som används baseras huvudsakligen på observerade upplevelser under detta arbete på företaget, men även en del från andra tidigare erfarenheter och relevanta teorier inom gruppdynamik. 
+
+
 % --- AVSNITT 2 ---
-\section{Teorier och modeller (Omfattning: 3/4 – 1 sida)}
+\section{Teorier och modeller}
+
+% FIRO
+I denna analys kommer relevanta teorier inom gruppdynamik att tillämpas och jämföras för att stödja studiens syfte. I början kommer \textit{FIRO} teorin att användas, en teori som skapades av William Schutz där han kom fram till att nya grupper går igenom tre stadier \parencite{winkler_firo}.
+När en ny grupp skapas kommer deltagarna först bestämma om de vill tillhöra gruppen. Krav som ställs på både en själv men andra och även gruppens värderingar utvärderas. Gruppen kommer även gå igenom stadier av kontroll där maktkamper och mätningar mellan varandra uppstår. När alla tagit sig igenom dessa steg skapas djupare band då folk känner sig bekväma med att vara mer öppna och känna sig trygga med sina gruppmedlemmar. 
+Skulle det komma in en ny person så kommer gruppen, enligt FIRO teorin att återgå tillbaka till första steget tillhöra.
+
+% Belbins teamroller
+Meredith Belbin definierade nio teamroller indelade i tre delar bestående av  människor, tänkande och handlingar. \textit{Belbins teamroller} \parencite{winkler_belbin} menar på att bra fungerande grupper har människor som antar sig dessa roller. Beroende på hur du är som person och vilka roller som redan existerar så antar man oftast ett antal olika roller. För det mesta har man en huvudroll och en sekundär roll, men det kan hända att man har fler eller färre beroende på situation, antal gruppmedlemmar eller gruppens mål.
+
+% Johari fönster
+Under 1950-talet kategoriserades olika sätt att kommunicera i fyra delar som placerades i ett fyrkantigt fält, även kallat \textit{Johari fönster} \parencite{discanalys_johari}. Där de fyra delarna expanderas och komprimeras beroende på hur öppen och medveten en person är i sin kommunikation.
+Huvudkategorierna är dels hur mycket du känner dig själv även hur mycket andra personer känner dig. Varje gång en person interagerar med andra så kan den välja att dela med sig olika mycket av hur de känner, antingen medvetet eller omedvetet. Då menar denna teorin att personer kan placeras i olika stora fält och sätta ett namn på det med tillhörande egenskaper. 
+
+% TPC (Team performacne curve)
+\textit{TPC} beskriver hur olika team presterar i en kurva som styrs av effektivitet och prestationspåverkan \parencite{winkler_tpc}. Oftast finns det en arbetsgrupp med individer som jobbar mot sina egna mål, där de bara kan vara så effektiva som varje arbetare tillbringar var för sig. Men sätter man ihop dem i ett team där de kan jobba tillsammans mot ett gemensamt mål kommer resultaten att variera enligt TPC:s kurva. Effektiviteten blir fördelaktig av kompletterande kompetenser och tillit men drabbas av konflikter och otydliga mål.
+
+% IMGD
+För att förstå och underlätta hur grupper utvecklar sig över tid har en teori skapats som kallas IMGD \parencite{temahr_imgd}. Den beskriver 4 faser grupper går igenom och visar vad deltagarna behöver samt vad ledaren behöver göra under varje fas.
+
 
 % --- AVSNITT 3 ---
-\section{Resultat och analys (Omfattning: 2 – 3 sidor)}
-
+\section{Resultat och analys}
 
 \subsection{Tydliga drag i mina anteckningar}
 
+Mina anteckningar fokuserar mycket på relationer mellan mig och de andra människorna på kontoret, både anställda men även andra praktikanter ifrån de andra programmen på skolan. Det noteras mycket om hur alla interagerar med varandra och vilka som inte har kontakt med varandra. Något återkommande jag har tänkt på är tillhörigheten och att det finns ett gap mellan oss tillfälliga arbetare och anställda på företaget. Känslan av att man vill kunna prata med alla har varit ett upprepande moment, där man hämmar sig själv på grund av positionsskillnader. 
+Tittar vi noggrannare på själva arbetet som utförs kan man se tydliga drag som fokuserar på både process och innehåll i gruppen. Jag har skrivit ned att jag tagit initiativ under möten och uppgifter för att utvinna ett tydligt innehåll genom att lägga extra tid på frågor och förklaringar. Samtidigt som detta utförs för att jag vill ha tydlig struktur känner jag också mig orolig för att personerna i gruppen känner sig deltagande eller inte. Jämförelser med teorier som \textit{FIRO} har noterats då jag både kontemplerat kring dem med avseende på min relation mot Sigma som helhet men även hur andra personer känner över att vara i en grupp med mig själv \parencite{winkler_firo}.
+
+Ytterligare analyser har antecknats som tydligt grundas från \textit{TPC} \parencite{winkler_tpc}, som går att tillämpa i denna analys. Evalueringar av mitt egna team har kontemplerats då jag undrat över vart man själv ligger på kurvan som skapats i denna teori. I och med att vi känner varandra sedan innan har jag dragit en slutsats till att vi var ett potentiellt team. Dock under senare veckor efter dessa anteckningar har vi öppet pratat om detta vilket kan leda till att vi blivit mer öppna med varandra och tagit oss längre upp i kurvan för ökade resultat. Detta också med hjälp av ny kunskap vi införskaffat oss genom möten och kommunikation med handledare om hur man jobbar effektivare. Vårat innehåll i gruppen har ökat avsevärt efter implementering av nya arbetssätt.
+
+
 \subsection{Gruppers arbetssätt} 
 
+I mitt arbetsteam hade vi en väldigt bra dynamik, då vi har liknande driv och vilja för att göra ett bra arbete. Vi kompletterade även varandra när det kommer till ledarskap. Jag gillar att vara mer bestämmande och drivande samtidigt som min partner tycker om när det finns tydliga instruktioner från andra. Det gick smidigt när vi skulle lägga upp planering och bestämma hur vi skulle ta tag i uppgifterna givna till oss.
+Jag har lärt mig denna roll då jag tidigare varit i en position under en ledare när jag var lärling som elektriker. Han gjorde ett väldigt bra jobb med att få mig att känna mig inkluderad och hade en bra process, även att jag inte hade mycket kunskap att addera till våra problemlösningar. Jag kände fort att jag ville tillhöra gruppen och att vi snabbt kunde ta oss förbi flera stadier i \textit{FIRO} teorin då jag ansåg honom som en bra ledare från början och båda visste vart vi hade varandra \parencite{winkler_firo}. Det är nånting jag tagit med mig då jag känner att alla grupper blir bättre om de har en bra ledare vilket jag, om inte någon annan tar sig an det, försöker infinna mig själv i.
+
+En bra drivkraft i min grupp har varit att vi båda kände en strävan efter att lära sig och producera resultat. När detta var en gemensam faktor mellan oss kändes det som att båda ville lägga lika mycket energi på arbetet och det skapade en trygg stämning där man lättare kunde säga vad man tyckte och kände över både lösningar men också relationen mellan varandra. Enligt \textit{Johari fönster} \parencite{discanalys_johari} teorin utvecklades en större fasad mellan oss. Vi nådde även en milstolpe som ökade moralen i gruppen när vi hade gjort färdigt vårat första program och sedan kunde använda den för att styra deras simulator.
+
+Jag känner att det är överlag bättre att jobba i grupper där både process och innehåll fungerar bra, det gör att personer har större vilja att komma in för att arbeta och bidra till företaget. Får man människor att känna sig inkluderade och hörda så kommer gruppdynamiken att fungera mycket bättre vilket leder till ökad lojalitet, engagemang och moral. Det blir en arbetsplats de ser fram emot att komma till för att arbetarna känner sig trygga och det blir givande att utföra arbete tillsammans med sitt team.
+
+
 \subsection{Ledarskap och kommunikation} 
+Efter både kursveckan inom gruppdynamik och praktiken har jag fått en annan bild av vad en ledare är. Det är inte bara någon som bestämmer utan någon som tar initiativ och ser att inkludera alla delaktiga. Under första veckan tog jag mig an denna rollen och fick stora insikter över hur en ledare ska agera. Detta kan man se är väldigt viktigt enligt IMGD teorin \parencite{temahr_imgd}. Där den beskriver vad grupper behöver från sin ledare och hurdan denne person ska agera i de olika stadier gruppen går igenom. Jag märkte att utan denna roll som beskrivs i teorin hade det varit väldigt svårt att komma igång under praktiken. Praktikanter behöver behöver mycket vägledning då de oftast är oerfarna på arbetet och i hur man ska föra sig. Har man redan erfarenhet sedan innan är det lättare att anta sig denna viktiga roll som enligt teorierna behövs, men som inte är för alla.
+
+Dock om fler personer hade tagit mer initiativ, tror jag att man hade fått en bättre prestanda inom gruppen. Enligt \textit{Belbins Teamroller} \parencite{winkler_belbin} behöver man olika roller för bästa resultat. Om deltagarna ser till att andra roller blir mer tillgängliga kan de lättare fylla i de andra som passar dem bäst vilket leder till att man får mer omväxling i utbyte av idéer och information.
+Utan denna variation känner jag att man inte kan växa, både inom grupper men även inom sig själv och hur jag agerar mot andra. Att vara självmedvetande är väldigt viktigt för hur man både kommunicerar med andra i olika situationer. Arbetar man med många olika människor så får man snabbt stort perspektiv på hur det ser ut i olika grupper och hur det kan hanteras för bästa resultat. 
+
 
 \subsection{Min roll under övningar och möten} 
+Jag har oftast under mitt liv och även nu under praktiken antagit en ledarroll i grupper. Speciellt i mitt team med den andra praktikanten, men även i grupper med anställda från Sigma. Under de möten som jag deltagit i här så har jag varit väldigt drivande i att få fram information och klarhet på frågor och vad som ska göras. Jag försöker att hämma mina åsikter om exakt hur man ska lösa en uppgift då jag tvivlar på min expertis, för att jag inte är säker på om det blir bästa lösningen.
 
+Kollar man närmare på praktikantgruppen har jag tydligt antagit roller från \textit{Belbins teamroller}, vilket inkluderar \textit{Co-ordinator}, \textit{Plant}, och \textit{Completer} \parencite{winkler_belbin}. Jag är väldigt drivande och tar initiativ till lösningar här mer än i möten där folk har mer kompetens. Jag vill alltid att alla ska känna sig deltagande, vilket jag framhäver genom att fråga om och lyssna på deras förslag.
+
+Sedan ändras gruppdynamiken beroende på vilka som deltar i nuvarande övning eller möte då man oftast försiktig med nya människor. Enligt \textit{FIRO} så påbörjas stadierna på nytt varje gång en ny individ kommer in i en ny grupp då de först ska bestämma om de vill tillhöra den eller inte \parencite{winkler_firo}. Vilket jag kände stämde överens när vi började arbeta med nya grupper under uppdragen. Där är det inte lika lätt att öppna upp sig till de nya deltagarna. Detta medför också till att personerna kan få en mindre arena enligt \textit{Johari fönster}, vilket resulterar i sämre samarbete då individerna inte kan kommunicera helt öppet med varandra \parencite{discanalys_johari}. 
 
 
 % --- AVSNITT 4 ---
-\section{Diskussion och slutsatser (Omfattning: 1/2 – 3/4 sida)} 
+\section{Diskussion och slutsatser} 
 
+Under min tid på praktiken med en annan syn på gruppdynamik har jag insett att ett effektivt team är mer än bara hårt arbete. Den sociala biten som möjliggör hög prestanda ifrån individer är minst lika viktig. Jag hade bilden av att om innehållet var bra så kommer resultatet att efterlikna den, men utan en bra process är det osannolikt att det inträffar. Med hjälp av teorier som TPC \parencite{winkler_tpc} och FIRO \parencite{winkler_firo} men även mycket fokus på processen i grupper kan man konstatera att de går igenom olika sociala stadier som sedan resulterar i mer eller mindre effektivt arbete.
 
-\newpage
+Med dessa insikter känner jag själv att jag blivit mycket bättre på att inkludera deltagare i gruppen och försöka få dem att känna sig mer inkluderade. Utan detta kan en svaghet uppstå i grupper som inte har en tydlig ledare, eftersom enligt IMGD teorin behövs en för att komma framåt \parencite{temahr_imgd}. Samtidigt som jag själv gillar att ta initiativ lämnar jag också plats till andra som känner sig manade och inte kör över dem. Har även insett att jag brukar hålla mig själv från att säga vad jag tycker när om det skulle motsäga någon annans åsikt som jag tror har mer expertis inom ämnet. 
+
+Johari fönster \parencite{discanalys_johari} har även fått mig att vidga mina vyer inom mig själv men även hur jag ser på andra. Att människor har okända fält som ingen känner till som kan både vara bra eller dåligt har varit en nyttig lärdom. Har dessa personer dolda talanger som de inte själv känner till kan en bra ledare eller teamplayer \parencite{winkler_belbin} få talangerna att komma till ljuset. Oftast genom att fråga och inkludera men det kan räcka med att de öppnar sin egna arena enligt \parencite{discanalys_johari} för att få andra personer runtomkring dem att känna sig mer bekväma.
+
+Med hjälp av denna analys kan man se tydliga drag med hjälp av erfarenheter och teorier att arbetsteam men även grupper i allmänhet brås mycket på sociala och logistiska delar. Kan ledarna eller deltagarna få alla att känna sig hörda och viktiga så kommer resultaten på arbetet att öka. 
+
 
 % --- REFERENSLISTA ---
 \printbibliography[title={Referenser}] 
-
-% Exempel på hur källorna ska se ut i din .bib-fil enligt mallen:
-% Winkler, Rainer (2025) Johari fönster, opublicerat
-% Lundin, J. & Lallo, R. (2020) Att leda grupper. Studentlitteratur 
 
 \end{document}
